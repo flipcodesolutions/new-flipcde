@@ -29,8 +29,7 @@
             overflow-y: auto;
         }
     </style>
-    <section class="page-banner section"
-        style="background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('images/career-banner.jpg') center/cover no-repeat; padding: 100px 0;">
+    <section class="page-banner page-banner--career section">
         <div class="container text-center">
             <h1 style="color: white; font-size: 3rem; margin-bottom: 1rem;">Careers</h1>
             <p style="color: white; max-width: 650px; margin: 0 auto;">

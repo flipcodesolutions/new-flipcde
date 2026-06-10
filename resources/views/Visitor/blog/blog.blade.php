@@ -13,56 +13,18 @@
      partner.')
  @section('twitter_image', asset('images/blog-banner.jpg'))
  @section('content')
-     <style>
-         .newsletter-toast-wrap {
-             position: fixed;
-             top: 1rem;
-             right: 1rem;
-             z-index: 99999;
-             display: flex;
-             flex-direction: column;
-             gap: .5rem;
-         }
-
-         .newsletter-toast {
-             min-width: 260px;
-             max-width: 360px;
-             border-radius: .5rem;
-             color: #fff;
-             padding: .75rem 1rem;
-             box-shadow: 0 10px 25px rgba(0, 0, 0, .2);
-             animation: newsletter-slide-in .25s ease-out;
-         }
-
-         .newsletter-toast-success {
-             background: #16a34a;
-         }
-
-         .newsletter-toast-error {
-             background: #dc2626;
-         }
-
-         @keyframes newsletter-slide-in {
-             from {
-                 opacity: 0;
-                 transform: translateY(-8px);
-             }
-
-             to {
-                 opacity: 1;
-                 transform: translateY(0);
-             }
-         }
-     </style>
+     <div id="flash-messages" class="hidden"
+         @if(session('newsletter_success')) data-newsletter-success="{{ session('newsletter_success') }}" @endif
+         @if(isset($errors) && $errors->hasBag('newsletter') && $errors->newsletter->has('email')) data-newsletter-error="{{ $errors->newsletter->first('email') }}" @endif
+     ></div>
      <main>
 
 
          <!-- Page Banner -->
-         <section class="section"
-             style="background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('images/blog-banner.jpg') center/cover no-repeat; padding: 100px 0;">
+         <section class="page-banner page-banner--blog section">
              <div class="container text-center">
-                 <h1 style="color: white; font-size: 3rem; margin-bottom: 1rem;">Our Blog</h1>
-                 <p style="color: white; max-width: 600px; margin: 0 auto;">
+                 <h1>Our Blog</h1>
+                 <p>
                      Stay ahead with insights, expert tips, and the latest in technology and IT solutions.
                  </p>
              </div>
@@ -78,7 +40,7 @@
                          <article
                              class="card overflow-hidden rounded-lg border border-primary transform transition-transform duration-300 hover:scale-105 hover:shadow-lg">
                              <div class="relative aspect-w-16 aspect-h-9">
-                                 <img src="{{ asset($blog->image) }}" alt="{{ $blog->title }}"
+                                 <img src="{{ asset($blog->image) }}" alt="{{ $blog->title }}" loading="lazy" decoding="async"
                                      class="w-full h-48 object-cover">
                              </div>
                              <div class="card-body p-6">
@@ -153,45 +115,8 @@
              </div>
          </section>
      </main>
-     <script>
-         document.addEventListener('DOMContentLoaded', function() {
-             function showNewsletterToast(message, type) {
-                 if (!message) return;
-                 let wrap = document.querySelector('.newsletter-toast-wrap');
-                 if (!wrap) {
-                     wrap = document.createElement('div');
-                     wrap.className = 'newsletter-toast-wrap';
-                     document.body.appendChild(wrap);
-                 }
-                 const toast = document.createElement('div');
-                 toast.className = 'newsletter-toast ' + (type === 'error' ? 'newsletter-toast-error' :
-                     'newsletter-toast-success');
-                 toast.textContent = message;
-                 wrap.appendChild(toast);
-                 window.setTimeout(function() {
-                     toast.remove();
-                     if (!wrap.childElementCount) wrap.remove();
-                 }, 3500);
-             }
-
-             const form = document.querySelector('[data-newsletter-form]');
-             if (form) {
-                 form.addEventListener('submit', function() {
-                     const btn = form.querySelector('[data-newsletter-submit]');
-                     const txt = form.querySelector('[data-newsletter-btn-text]');
-                     const loader = form.querySelector('[data-newsletter-btn-loader]');
-                     if (btn) btn.disabled = true;
-                     if (txt) txt.classList.add('hidden');
-                     if (loader) loader.classList.remove('hidden');
-                 });
-             }
-
-             @if (session('newsletter_success'))
-                 showNewsletterToast(@json(session('newsletter_success')), 'success');
-             @endif
-             @if ($errors->newsletter->has('email'))
-                 showNewsletterToast(@json($errors->newsletter->first('email')), 'error');
-             @endif
-         });
-     </script>
  @endsection
+
+ @push('scripts')
+     <script src="{{ asset('visitor/js/forms.js') }}?v={{ \App\Helpers\Util::assetVersion('visitor/js/forms.js') }}" defer></script>
+ @endpush

@@ -12,8 +12,9 @@ use App\Models\Technology;
 use App\Http\Controllers\Visitor\VisitorController;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Cache;
 
-Route::get('cache', function () {
+Route::middleware('auth')->get('cache', function () {
     $exitCode = Artisan::call('optimize:clear');
 
     if ($exitCode !== 0) {
@@ -29,6 +30,7 @@ Route::get('cache', function () {
 Route::get('/', [VisitorController::class, 'home'])->name('visitor.home');
 Route::get('/about', [VisitorController::class, 'about'])->name('visitor.about');
 Route::get('/our-work', [VisitorController::class, 'project'])->name('visitor.project');
+Route::get('/api/visitor/projects/{id}', [VisitorController::class, 'projectDetail'])->whereNumber('id')->name('visitor.project.detail');
 Route::get('/career', [VisitorController::class, 'career'])->name('visitor.career');
 Route::post('/career/apply', [VisitorController::class, 'careerApply'])->name('visitor.careerApply');
 Route::get('/service/{slug}', [VisitorController::class, 'service'])->name('visitor.service');
@@ -40,48 +42,50 @@ Route::post('/contact-form', [VisitorController::class, 'contactStore'])->name('
 Route::post('/newsletter/subscribe', [VisitorController::class, 'newsletterSubscribe'])->name('visitor.newsletterSubscribe');
 
 Route::get('/sitemap.xml', function () {
-    $urls = collect([
-        route('visitor.home'),
-        route('visitor.about'),
-        route('visitor.project'),
-        route('visitor.career'),
-        route('visitor.blog'),
-        route('visitor.contact'),
-    ])->map(fn($url) => ['loc' => $url, 'lastmod' => now()->toDateString()]);
+    $xml = Cache::remember('sitemap_xml', now()->addHours(12), function () {
+        $urls = collect([
+            route('visitor.home'),
+            route('visitor.about'),
+            route('visitor.project'),
+            route('visitor.career'),
+            route('visitor.blog'),
+            route('visitor.contact'),
+        ])->map(fn ($url) => ['loc' => $url, 'lastmod' => now()->toDateString()]);
 
-    $serviceUrls = Services::query()
-        ->whereNotNull('slug')
-        ->get(['slug', 'updated_at'])
-        ->map(fn($service) => [
-            'loc' => route('visitor.service', $service->slug),
-            'lastmod' => optional($service->updated_at)->toDateString() ?? now()->toDateString(),
-        ]);
+        $serviceUrls = Services::query()
+            ->whereNotNull('slug')
+            ->get(['slug', 'updated_at'])
+            ->map(fn ($service) => [
+                'loc' => route('visitor.service', $service->slug),
+                'lastmod' => optional($service->updated_at)->toDateString() ?? now()->toDateString(),
+            ]);
 
-    $technologyUrls = Technology::query()
-        ->whereNotNull('slug')
-        ->get(['slug', 'updated_at'])
-        ->map(fn($technology) => [
-            'loc' => route('visitor.technology', $technology->slug),
-            'lastmod' => optional($technology->updated_at)->toDateString() ?? now()->toDateString(),
-        ]);
+        $technologyUrls = Technology::query()
+            ->whereNotNull('slug')
+            ->get(['slug', 'updated_at'])
+            ->map(fn ($technology) => [
+                'loc' => route('visitor.technology', $technology->slug),
+                'lastmod' => optional($technology->updated_at)->toDateString() ?? now()->toDateString(),
+            ]);
 
-    $blogUrls = Blog::query()
-        ->whereNotNull('slug')
-        ->get(['slug', 'updated_at'])
-        ->map(fn($blog) => [
-            'loc' => route('visitor.blogdetail', $blog->slug),
-            'lastmod' => optional($blog->updated_at)->toDateString() ?? now()->toDateString(),
-        ]);
+        $blogUrls = Blog::query()
+            ->whereNotNull('slug')
+            ->get(['slug', 'updated_at'])
+            ->map(fn ($blog) => [
+                'loc' => route('visitor.blogdetail', $blog->slug),
+                'lastmod' => optional($blog->updated_at)->toDateString() ?? now()->toDateString(),
+            ]);
 
-    $allUrls = $urls
-        ->merge($serviceUrls)
-        ->merge($technologyUrls)
-        ->merge($blogUrls)
-        ->values();
+        $allUrls = $urls
+            ->merge($serviceUrls)
+            ->merge($technologyUrls)
+            ->merge($blogUrls)
+            ->values();
 
-    return response()
-        ->view('sitemap', ['urls' => $allUrls])
-        ->header('Content-Type', 'application/xml');
+        return view('sitemap', ['urls' => $allUrls])->render();
+    });
+
+    return response($xml)->header('Content-Type', 'application/xml');
 })->name('sitemap');
 
 

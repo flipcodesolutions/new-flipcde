@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Career;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Str;
 
 class CareerController extends Controller
@@ -38,6 +39,7 @@ class CareerController extends Controller
         $career->slug = Str::slug($request->input('title'));
         $career->status = $request->input('status', 'active');
         $career->save();
+        Cache::forget('visitor_careers');
 
         return redirect()->route('career.index')->with('success', 'Career created successfully');
     }
@@ -75,6 +77,7 @@ class CareerController extends Controller
         $career->slug = Str::slug($request->input('title'));
         $career->status = $request->input('status', 'active');
         $career->save();
+        Cache::forget('visitor_careers');
 
         return redirect()->route('career.index')->with('success', 'Career updated successfully');
     }
@@ -89,6 +92,8 @@ class CareerController extends Controller
             return redirect()->route('career.index')->with('error', 'Career not found');
         }
         $career->delete();
+        Cache::forget('visitor_careers');
+
         return redirect()->route('career.index')->with('success', 'Career deleted successfully');
     }
 }

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Services;
+use App\Services\ServiceService;
 use Illuminate\Http\Request;
 use Illuminate\Support\str;
 
@@ -34,6 +35,8 @@ class ServiceController extends Controller
         }
         $services->detail = $request->detail;
         $services->save();
+        ServiceService::clearCache();
+        \Illuminate\Support\Facades\Cache::forget('sitemap_xml');
 
         return redirect()->route('service.index')->with('success', 'Services added successfully!');
     }
@@ -62,6 +65,10 @@ class ServiceController extends Controller
 
         $services->detail = $request->detail;
         $services->save();
+        ServiceService::clearCache();
+        \Illuminate\Support\Facades\Cache::forget("visitor_service_{$services->slug}");
+        \Illuminate\Support\Facades\Cache::forget('sitemap_xml');
+
         return redirect()->back()->with('success', 'Services upated successfully!');
     }
     public function delete($id)
@@ -69,6 +76,7 @@ class ServiceController extends Controller
         $services = Services::find($id);
         if ($services) {
             $services->delete();
+            ServiceService::clearCache();
         }
         return redirect()->route('service.delete')->with('success', 'Services deleted successfully!');
     }

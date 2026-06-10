@@ -13,11 +13,10 @@
     <main>
 
         <!-- Page Banner -->
-        <section class="page-banner section"
-            style="background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('images/blog-banner.jpg') center/cover no-repeat; padding: 100px 0;">
+        <section class="page-banner page-banner--blog section">
             <div class="container text-center">
-                <h1 style="color: white; font-size: 3rem; margin-bottom: 1rem;">Blog Detail</h1>
-                <p style="color: white; max-width: 650px; margin: 0 auto;">
+                <h1>Blog Detail</h1>
+                <p>
                     Insights, stories, and updates from the world of technology and innovation.
                 </p>
             </div>
@@ -29,8 +28,8 @@
         <section class="container py-12 grid md:grid-cols-3 gap-12">
             <!-- Blog Content -->
             <article class="md:col-span-2">
-                <img src="{{ asset($blog->image) }}" loading="lazy" alt="Blog Featured Image"
-                    class="rounded-lg mb-6 w-full">
+                <img src="{{ asset($blog->image) }}" alt="{{ $blog->title }}" fetchpriority="high" decoding="async"
+                    class="rounded-lg mb-6 w-full aspect-video object-cover" width="800" height="450">
                 <h2 class="text-3xl font-bold mb-4">
                     {{ $blog->title }}
                 </h2>

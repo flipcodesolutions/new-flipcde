@@ -4,12 +4,25 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Blog;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 
 class BlogController extends Controller
 {
+    private function clearVisitorBlogCache(?string $slug = null): void
+    {
+        if ($slug) {
+            Cache::forget("visitor_blog_{$slug}");
+        }
+        Cache::forget('visitor_blog_recent_titles');
+        Cache::forget('sitemap_xml');
+        for ($i = 1; $i <= 20; $i++) {
+            Cache::forget("visitor_blogs_page_{$i}");
+        }
+    }
+
     public function index()
     {
         $blogs = Blog::all();
@@ -38,6 +51,8 @@ class BlogController extends Controller
 
         $blogs->detail = $request->detail;
         $blogs->save();
+        $this->clearVisitorBlogCache($blogs->slug);
+
         return redirect()->route('blog.index')->with('success', 'Blog added successfully!');
     }
 
@@ -71,6 +86,7 @@ class BlogController extends Controller
             $blogs->image = $blogs->image;
         }
         $blogs->save();
+        $this->clearVisitorBlogCache($blogs->slug);
 
         return redirect()->back()->with('success', 'Blog updated successfully!');
     }
@@ -78,7 +94,9 @@ class BlogController extends Controller
     {
         $blogs = Blog::find($id);
         if ($blogs) {
+            $slug = $blogs->slug;
             $blogs->delete();
+            $this->clearVisitorBlogCache($slug);
         }
         return redirect()->route('blog.index')->with('success', 'Blog deleted successfully!');
     }

@@ -18,13 +18,10 @@ class ViewServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $serviceService = $this->app->make(ServiceService::class);
-        $technologyService = $this->app->make(TechnologyService::class);
 
-        // If both Services and Technologies appear in the same header/menu view
-        View::composer('Visitor.menu.menu', function ($view) use ($serviceService, $technologyService) {
+        View::composer('Visitor.menu.menu', function ($view) use ($serviceService) {
             $view->with([
                 'headerServices' => $serviceService->getActiveServices(),
-                'headerTechnologies' => $technologyService->getActiveTechnologies(),
             ]);
         });
     }

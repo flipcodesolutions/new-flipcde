@@ -3,6 +3,10 @@
    @section('meta_description', 'FlipCode Solutions builds mobile apps, web apps, CRM portals, and custom software for businesses in Gujarat, India, Nigeria, Australia, USA, and UK.')
    @section('meta_keywords', 'mobile application development, web application development, CRM development, portal development, custom software development, ecommerce website development, FlipCode Solutions')
 
+   @push('preload')
+       <link rel="preload" as="image" href="{{ asset('visitor/images/herosection.png') }}" fetchpriority="high">
+   @endpush
+
    @section('content')
        <main>
            <!-- Hero Section -->
@@ -23,22 +27,28 @@
                            </div>
                        </header>
                        <div class="hero-image">
-                           <img src="{{ asset('visitor/images/herosection.png') }}"
-                               alt="Modern IT solutions and digital transformation services illustration" class="w-full"
-                               loading="lazy" />
+                           <picture>
+                               <source srcset="{{ asset('visitor/images/herosection.webp') }}" type="image/webp">
+                               <img src="{{ asset('visitor/images/herosection.png') }}"
+                                   alt="Modern IT solutions and digital transformation services illustration"
+                                   class="w-full" width="640" height="480" fetchpriority="high" decoding="async" />
+                           </picture>
                        </div>
                    </div>
                </div>
            </section>
 
            <!-- About Section -->
-           <section id="about" class="section" style="background-color: #f9f9f9;">
+           <section id="about" class="section bg-section-alt">
                <div class="container">
                    <div class="grid md:grid-cols-2 items-center gap-8">
                        <div class="about-image">
-                           <img src="{{ asset('visitor/images/about.png') }}"
-                               alt="FlipCode team working on innovative IT solutions and digital transformation projects"
-                               class="w-full" loading="lazy" />
+                           <picture>
+                               <source srcset="{{ asset('visitor/images/about.webp') }}" type="image/webp">
+                               <img src="{{ asset('visitor/images/about.png') }}"
+                                   alt="FlipCode team working on innovative IT solutions and digital transformation projects"
+                                   class="w-full" width="640" height="480" loading="lazy" decoding="async" />
+                           </picture>
                        </div>
                        <div class="about-content">
                            <h2 class="section-subtitle">About FlipCode Solutions</h2>
@@ -273,21 +283,15 @@
                        </p>
                    </div>
 
-                   <!-- Swiper Container -->
-                   <div class="swiper testimonial-swiper relative">
-
-                       <div class="swiper-wrapper">
+                   <div class="testimonials-track" aria-label="Client testimonials">
 
                            <!-- Testimonial 1 -->
-                           <div class="swiper-slide">
+                           <div class="testimonial-card">
                                <div class="bg-white rounded-2xl shadow-lg p-8 mx-4">
 
                                    <div class="flex items-center mb-6">
 
-                                       <div class="w-16 h-16 rounded-full flex items-center justify-center text-xl font-bold mr-4 flex-shrink-0 shadow-lg"
-                                           style="background:#2563eb;color:#ffffff;">
-                                           KV
-                                       </div>
+                                       <div class="testimonial-avatar">KV</div>
 
                                        <div>
                                            <h4 class="text-xl font-bold text-gray-900">Kushal Varneshiya</h4>
@@ -314,16 +318,12 @@
                            </div>
 
                            <!-- Testimonial 2 -->
-                           <div class="swiper-slide">
+                           <div class="testimonial-card">
                                <div class="bg-white rounded-2xl shadow-lg p-8 mx-4">
 
                                    <div class="flex items-center mb-6">
 
-                                       <div class="w-16 h-16 rounded-full bg-gradient-to-r from-pink-500 to-rose-500 text-white flex items-center justify-center text-xl font-bold mr-4 flex-shrink-0 shadow-lg"
-                                           style="background:#2563eb;color:#ffffff;">
-
-                                           JP
-                                       </div>
+                                       <div class="testimonial-avatar">JP</div>
 
                                        <div>
                                            <h4 class="text-xl font-bold text-gray-900">Jaydeep Parekh</h4>
@@ -350,15 +350,12 @@
                            </div>
 
                            <!-- Testimonial 3 -->
-                           <div class="swiper-slide">
+                           <div class="testimonial-card">
                                <div class="bg-white rounded-2xl shadow-lg p-8 mx-4">
 
                                    <div class="flex items-center mb-6">
 
-                                       <div class="w-16 h-16 rounded-full bg-gradient-to-r from-green-500 to-emerald-600 text-white flex items-center justify-center text-xl font-bold mr-4 flex-shrink-0 shadow-lg"
-                                           style="background:#2563eb;color:#ffffff;">
-                                           HT
-                                       </div>
+                                       <div class="testimonial-avatar">HT</div>
 
                                        <div>
                                            <h4 class="text-xl font-bold text-gray-900">Himanshu Thakkar</h4>
@@ -385,15 +382,12 @@
                            </div>
 
                            <!-- Testimonial 4 -->
-                           <div class="swiper-slide">
+                           <div class="testimonial-card">
                                <div class="bg-white rounded-2xl shadow-lg p-8 mx-4">
 
                                    <div class="flex items-center mb-6">
 
-                                       <div class="w-16 h-16 rounded-full bg-gradient-to-r from-orange-500 to-red-500 text-white flex items-center justify-center text-xl font-bold mr-4 flex-shrink-0 shadow-lg"
-                                           style="background:#2563eb;color:#ffffff;">
-                                           HR
-                                       </div>
+                                       <div class="testimonial-avatar">HR</div>
 
                                        <div>
                                            <h4 class="text-xl font-bold text-gray-900">Hitendra Raval</h4>
@@ -420,15 +414,12 @@
                            </div>
 
                            <!-- Testimonial 5 -->
-                           <div class="swiper-slide">
+                           <div class="testimonial-card">
                                <div class="bg-white rounded-2xl shadow-lg p-8 mx-4">
 
                                    <div class="flex items-center mb-6">
 
-                                       <div class="w-16 h-16 rounded-full bg-gradient-to-r from-purple-500 to-violet-600 text-white flex items-center justify-center text-xl font-bold mr-4 flex-shrink-0 shadow-lg"
-                                           style="background:#2563eb;color:#ffffff;">
-                                           JV
-                                       </div>
+                                       <div class="testimonial-avatar">JV</div>
 
                                        <div>
                                            <h4 class="text-xl font-bold text-gray-900">Jignesh Vaghela</h4>
@@ -453,15 +444,6 @@
 
                                </div>
                            </div>
-
-                       </div>
-
-                       <!-- Navigation Buttons -->
-                       <div class="swiper-button-next text-primary !text-2xl"></div>
-                       <div class="swiper-button-prev text-primary !text-2xl"></div>
-
-                       <!-- Pagination -->
-                       <div class="swiper-pagination !bottom-0 !mt-0"></div>
 
                    </div>
                </div>
@@ -535,43 +517,4 @@
                </div>
            </section>
        </main>
-       <script>
-           document.addEventListener("DOMContentLoaded", () => {
-               const counters = document.querySelectorAll(".stat-number");
-
-               const animateCounters = () => {
-                   counters.forEach(counter => {
-                       const updateCount = () => {
-                           const target = +counter.getAttribute("data-count");
-                           const count = +counter.innerText.replace("+", "");
-
-                           // adjust speed
-                           const speed = 1000;
-                           const increment = Math.ceil(target / speed);
-
-                           if (count < target) {
-                               counter.innerText = count + increment + "+";
-                               setTimeout(updateCount, 10);
-                           } else {
-                               counter.innerText = target + "+";
-                           }
-                       };
-                       updateCount();
-                   });
-               };
-
-               // Animate when the stats section is visible in viewport
-               const section = document.querySelector("#stats");
-               const observer = new IntersectionObserver((entries) => {
-                   if (entries[0].isIntersecting) {
-                       animateCounters();
-                       observer.disconnect(); // Run only once
-                   }
-               }, {
-                   threshold: 0.4
-               });
-
-               observer.observe(section);
-           });
-       </script>
    @endsection

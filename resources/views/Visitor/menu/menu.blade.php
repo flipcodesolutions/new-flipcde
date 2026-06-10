@@ -4,7 +4,7 @@
           <nav class="flex items-center justify-between h-20">
               <!-- Logo -->
               <a href="{{ url('/') }}" class="text-2xl font-bold">
-                  <img src="{{ asset('visitor/images/logo.webp') }}" alt="FlipCode Logo" class="h-10">
+                  <img src="{{ asset('visitor/images/logo.webp') }}" alt="FlipCode Logo" class="h-10" width="160" height="40" decoding="async">
               </a>
 
               <!-- Mobile Menu Button -->
@@ -90,13 +90,13 @@
                           </div>
                       </li> --}}
 
-                      {{-- <li>
+                       <li>
                           <a href="{{ route('visitor.project') }}"
                               class="py-2 font-bold transition-colors duration-300 
        {{ request()->routeIs('visitor.project') ? 'text-primary border-b-2 border-primary' : 'hover:text-primary' }}">
                               Project
                           </a>
-                      </li> --}}
+                      </li> 
 
                       <li>
                           <a href="{{ route('visitor.career') }}"
@@ -175,13 +175,13 @@
 
                       </ul>
                   </li>
-                  {{-- <li>
+                   <li>
                       <a href="{{ route('visitor.project') }}"
                           class="block py-3 px-4 font-bold text-lg rounded-lg transition-all duration-300 
         {{ Route::is('visitor.project') ? 'text-primary bg-primary/5 border-l-4 border-primary' : 'hover:text-primary hover:bg-primary/5' }}">
                           Project
                       </a>
-                  </li> --}}
+                  </li> 
 
                   <li>
                       <a href="{{ route('visitor.career') }}"

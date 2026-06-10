@@ -4,6 +4,13 @@ namespace App\Helpers;
 
 class Util
 {
+    public static function assetVersion(string $path): string
+    {
+        $full = public_path($path);
+
+        return file_exists($full) ? (string) filemtime($full) : '1';
+    }
+
     public static function getSuccessResponse($message = null, $data)
     {
         return response()->json([

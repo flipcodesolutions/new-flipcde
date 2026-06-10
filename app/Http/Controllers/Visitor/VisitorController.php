@@ -9,9 +9,11 @@ use App\Models\CareerApplication;
 use App\Models\Contact;
 use App\Models\NewsLetters;
 use App\Models\Projects;
-use App\Models\Service;
 use App\Models\Services;
 use App\Models\Technology;
+use App\Services\ServiceService;
+use App\Services\TechnologyService;
+use Illuminate\Support\Facades\Cache;
 use App\Mail\CareerApplicationSubmitted;
 use App\Mail\ContactFormSubmitted;
 use Illuminate\Http\Request;
@@ -23,10 +25,11 @@ class VisitorController extends Controller
 {
     //
 
-    public function home()
+    public function home(ServiceService $serviceService, TechnologyService $technologyService)
     {
-        $technology = Technology::select('slug', 'image')->get();
-        $services = Services::all();
+        $services = $serviceService->getHomeServices();
+        $technology = $technologyService->getActiveTechnologies();
+
         return view('Visitor.home.home', compact('services', 'technology'));
     }
     public function about()
@@ -35,18 +38,39 @@ class VisitorController extends Controller
     }
     public function project()
     {
-        $projects = Projects::query()
-            ->where(function ($q) {
-                $q->where('status', 'active')->orWhereNull('status');
-            })
-            ->orderByDesc('id')
-            ->get();
+        $projects = Cache::remember('visitor_projects', now()->addHours(6), function () {
+            return Projects::query()
+                ->select(['id', 'title', 'image', 'image_mobile', 'platform', 'status', 'detail'])
+                ->where(function ($q) {
+                    $q->where('status', 'active')->orWhereNull('status');
+                })
+                ->orderByDesc('id')
+                ->get();
+        });
 
         return view('Visitor.project.project', compact('projects'));
     }
+
+    public function projectDetail(int $id)
+    {
+        $project = Cache::remember("visitor_project_{$id}", now()->addHours(6), function () use ($id) {
+            return Projects::query()
+                ->select([
+                    'id', 'title', 'platform', 'detail', 'detail_mobile',
+                    'detail_seo', 'detail_social_media',
+                ])
+                ->findOrFail($id);
+        });
+
+        $html = view('Visitor.project._modal_content', compact('project'))->render();
+
+        return response()->json(['html' => $html]);
+    }
     public function career()
     {
-        $careers = Career::all();
+        $careers = Cache::remember('visitor_careers', now()->addHours(6), function () {
+            return Career::query()->select(['id', 'title', 'detail'])->orderByDesc('id')->get();
+        });
         return view('Visitor.career.career', compact('careers'));
     }
 
@@ -96,15 +120,33 @@ class VisitorController extends Controller
         return redirect()->back()->with('success', 'Thank you! Your application has been submitted successfully.');
     }
 
-    public function blog()
+    public function blog(Request $request)
     {
-        $blogs = Blog::orderBy('id', 'desc')->paginate(6);
+        $page = max(1, (int) $request->query('page', 1));
+        $blogs = Cache::remember("visitor_blogs_page_{$page}", now()->addHours(2), function () {
+            return Blog::query()
+                ->select(['id', 'title', 'slug', 'image', 'detail', 'created_at'])
+                ->orderByDesc('id')
+                ->paginate(6);
+        });
+
         return view('Visitor.blog.blog', compact('blogs'));
     }
+
     public function blogDetail($slug)
     {
-        $blog = Blog::where('slug', $slug)->firstOrFail();
-        $titles = Blog::select('title', 'slug')->get();
+        $blog = Cache::remember("visitor_blog_{$slug}", now()->addHours(6), function () use ($slug) {
+            return Blog::where('slug', $slug)->firstOrFail();
+        });
+
+        $titles = Cache::remember('visitor_blog_recent_titles', now()->addHours(2), function () use ($slug) {
+            return Blog::query()
+                ->select(['title', 'slug'])
+                ->where('slug', '!=', $slug)
+                ->orderByDesc('id')
+                ->limit(10)
+                ->get();
+        });
 
         return view('Visitor.blog.blogDetail', compact('blog', 'titles'));
     }
@@ -193,12 +235,19 @@ class VisitorController extends Controller
 
     public function service($slug)
     {
-        $service = Services::where('slug', $slug)->firstOrFail();
+        $service = Cache::remember("visitor_service_{$slug}", now()->addHours(6), function () use ($slug) {
+            return Services::where('slug', $slug)->firstOrFail();
+        });
+
         return view('Visitor.service.service', compact('service'));
     }
+
     public function technology($slug)
     {
-        $technology = Technology::where('slug', $slug)->firstOrFail();
+        $technology = Cache::remember("visitor_technology_{$slug}", now()->addHours(6), function () use ($slug) {
+            return Technology::where('slug', $slug)->firstOrFail();
+        });
+
         return view('Visitor.technology.technology', compact('technology'));
     }
 }

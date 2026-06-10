@@ -17,58 +17,22 @@
      development services.')
  @section('twitter_image', asset('images/contact-banner.jpg'))
  @section('content')
-     <style>
-         .newsletter-toast-wrap {
-             position: fixed;
-             top: 1rem;
-             right: 1rem;
-             z-index: 99999;
-             display: flex;
-             flex-direction: column;
-             gap: .5rem;
-         }
-
-         .newsletter-toast {
-             min-width: 260px;
-             max-width: 360px;
-             border-radius: .5rem;
-             color: #fff;
-             padding: .75rem 1rem;
-             box-shadow: 0 10px 25px rgba(0, 0, 0, .2);
-             animation: newsletter-slide-in .25s ease-out;
-         }
-
-         .newsletter-toast-success {
-             background: #16a34a;
-         }
-
-         .newsletter-toast-error {
-             background: #dc2626;
-         }
-
-         @keyframes newsletter-slide-in {
-             from {
-                 opacity: 0;
-                 transform: translateY(-8px);
-             }
-
-             to {
-                 opacity: 1;
-                 transform: translateY(0);
-             }
-         }
-     </style>
+     <div id="flash-messages" class="hidden"
+         @if(session('success')) data-success="{{ session('success') }}" @endif
+         @if($errors->any()) data-error="{{ $errors->first() }}" @endif
+         @if(session('newsletter_success')) data-newsletter-success="{{ session('newsletter_success') }}" @endif
+         @if(isset($errors) && $errors->hasBag('newsletter') && $errors->newsletter->has('email')) data-newsletter-error="{{ $errors->newsletter->first('email') }}" @endif
+     ></div>
      <main>
 
 
 
 
          <!-- Page Banner -->
-         <section class="page-banner section"
-             style="background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('images/contact-banner.jpg') center/cover no-repeat; padding: 100px 0;">
+         <section class="page-banner page-banner--contact section">
              <div class="container text-center">
-                 <h1 style="color: white; font-size: 3rem; margin-bottom: 1rem;">Contact FlipCode Solutions</h1>
-                 <p style="color: white; max-width: 600px; margin: 0 auto;">
+                 <h1>Contact FlipCode Solutions</h1>
+                 <p>
                      Let's connect — our team is ready to support your IT needs.
                  </p>
              </div>
@@ -99,7 +63,7 @@
                                  <i class="fas fa-envelope fa-3x" class="text-primary"></i>
                              </div>
                              <h3 class="text-xl font-bold mb-2">Email Us</h3>
-                             <p>contact@flipcode.com<br>hr@flipcodesolutions.com<br>careers@flipcodesolutions.com</p>
+                             <p>contact@flipcodesolutions.com<br>hr@flipcodesolutions.com<br>careers@flipcodesolutions.com</p>
                          </div>
                      </div>
 
@@ -202,21 +166,6 @@
                                  </div>
                              @endif
 
-                             @if (request()->query('recaptcha_debug') === '1')
-                                 @php
-                                     $renderedSiteKey = (string) config('services.recaptcha.site_key', '');
-                                     $maskedSiteKey = strlen($renderedSiteKey) > 10
-                                         ? substr($renderedSiteKey, 0, 6) . str_repeat('*', max(strlen($renderedSiteKey) - 10, 0)) . substr($renderedSiteKey, -4)
-                                         : $renderedSiteKey;
-                                 @endphp
-                                 <div class="mb-4 p-3 rounded border text-sm" style="border-color:#f59e0b;background:#fffbeb;color:#92400e;">
-                                     <strong>reCAPTCHA debug:</strong>
-                                     rendered site key = <code>{{ $maskedSiteKey }}</code>,
-                                     key length = <code>{{ strlen($renderedSiteKey) }}</code>,
-                                     request IP = <code>{{ request()->ip() }}</code>
-                                 </div>
-                             @endif
-
                             <button type="submit" class="btn btn-primary" data-contact-submit>
                                 <span data-contact-btn-text>Send Message</span>
                                 <span data-contact-btn-loader class="hidden">
@@ -230,18 +179,11 @@
                      </div>
 
                      <div>
-                         <div style="width: 100%; height: 450px; background-color: #eee;">
-                             <!-- Placeholder for map -->
-                             <div
-                                 style="display: flex; align-items: center; justify-content: center; height: 100%; background-color: #e5e5e5;">
-                                 <div style="text-align: center;">
-                                     <iframe
-                                         src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3679.9417299174!2d71.6270152!3d22.730407099999997!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3959418fd76eccc1%3A0xd48553a8e44d7d92!2sflipcode%20solutions!5e0!3m2!1sen!2sin!4v1757178669662!5m2!1sen!2sin"
-                                         width="600" height="450" style="border:0;" allowfullscreen=""
-                                         loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-                                 </div>
-                             </div>
-                         </div>
+                         <button type="button" class="map-facade" data-map-facade
+                             data-map-src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3679.9417299174!2d71.6270152!3d22.730407099999997!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3959418fd76eccc1%3A0xd48553a8e44d7d92!2sflipcode%20solutions!5e0!3m2!1sen!2sin!4v1757178669662!5m2!1sen!2sin"
+                             aria-label="Load Google Maps showing FlipCode Solutions location">
+                             <span><i class="fas fa-map-marker-alt text-primary fa-3x mb-2"></i><br>Click to load map</span>
+                         </button>
                      </div>
                  </div>
              </div>
@@ -329,66 +271,8 @@
          </section>
 
      </main>
-     @if (config('services.recaptcha.site_key'))
-         <script src="https://www.google.com/recaptcha/api.js" async defer></script>
-     @endif
-     <script>
-         document.addEventListener('DOMContentLoaded', function() {
-             function showNewsletterToast(message, type) {
-                 if (!message) return;
-                 let wrap = document.querySelector('.newsletter-toast-wrap');
-                 if (!wrap) {
-                     wrap = document.createElement('div');
-                     wrap.className = 'newsletter-toast-wrap';
-                     document.body.appendChild(wrap);
-                 }
-                 const toast = document.createElement('div');
-                 toast.className = 'newsletter-toast ' + (type === 'error' ? 'newsletter-toast-error' :
-                     'newsletter-toast-success');
-                 toast.textContent = message;
-                 wrap.appendChild(toast);
-                 window.setTimeout(function() {
-                     toast.remove();
-                     if (!wrap.childElementCount) wrap.remove();
-                 }, 3500);
-             }
-
-             const form = document.querySelector('[data-newsletter-form]');
-             if (form) {
-                 form.addEventListener('submit', function() {
-                     const btn = form.querySelector('[data-newsletter-submit]');
-                     const txt = form.querySelector('[data-newsletter-btn-text]');
-                     const loader = form.querySelector('[data-newsletter-btn-loader]');
-                     if (btn) btn.disabled = true;
-                     if (txt) txt.classList.add('hidden');
-                     if (loader) loader.classList.remove('hidden');
-                 });
-             }
-
-            const contactForm = document.querySelector('[data-contact-form]');
-            if (contactForm) {
-                contactForm.addEventListener('submit', function() {
-                    const btn = contactForm.querySelector('[data-contact-submit]');
-                    const txt = contactForm.querySelector('[data-contact-btn-text]');
-                    const loader = contactForm.querySelector('[data-contact-btn-loader]');
-                    if (btn) btn.disabled = true;
-                    if (txt) txt.classList.add('hidden');
-                    if (loader) loader.classList.remove('hidden');
-                });
-            }
-
-            @if (session('success'))
-                showNewsletterToast(@json(session('success')), 'success');
-            @endif
-            @if ($errors->any())
-                showNewsletterToast(@json($errors->first()), 'error');
-            @endif
-             @if (session('newsletter_success'))
-                 showNewsletterToast(@json(session('newsletter_success')), 'success');
-             @endif
-             @if ($errors->newsletter->has('email'))
-                 showNewsletterToast(@json($errors->newsletter->first('email')), 'error');
-             @endif
-         });
-     </script>
  @endsection
+
+ @push('scripts')
+     <script src="{{ asset('visitor/js/forms.js') }}?v={{ \App\Helpers\Util::assetVersion('visitor/js/forms.js') }}" defer></script>
+ @endpush

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Technology;
+use App\Services\TechnologyService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 
@@ -37,6 +38,9 @@ class TechnologyController extends Controller
             $technology->image = 'technology/' . $imageName;
         }
         $technology->save();
+        TechnologyService::clearCache();
+        \Illuminate\Support\Facades\Cache::forget('sitemap_xml');
+
         return redirect()->route('technology.index')->with('success', 'Technology created successfully.');
     }
 
@@ -72,6 +76,8 @@ class TechnologyController extends Controller
             $technology->image = 'technology/' . $imageName;
         }
         $technology->save();
+        TechnologyService::clearCache();
+
         return redirect()->route('technology.index')->with('success', 'Technology updated successfully.');
     }
 
@@ -80,6 +86,7 @@ class TechnologyController extends Controller
         $technology = Technology::find($id);
         if ($technology) {
             $technology->delete();
+            TechnologyService::clearCache();
         }
         return redirect()->route('technology.index')->with('success', 'Technology deleted successfully.');
     }

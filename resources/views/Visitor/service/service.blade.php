@@ -10,8 +10,7 @@
     <!-- Breadcrumb Navigation -->
 
     <!-- Page Banner -->
-    <section class="page-banner section"
-        style="background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('images/service-banner.jpg') center/cover no-repeat; padding: 100px 0;">
+    <section class="page-banner page-banner--service section">
         <div class="container text-center">
             <h1 style="color: white; font-size: 3rem; margin-bottom: 1rem;">Our IT Services & Solutions</h1>
             <p style="color: white; max-width: 600px; margin: 0 auto;">
@@ -324,11 +323,10 @@
 
 
     <!-- CTA Section -->
-    <section class="section"
-        style="background: linear-gradient(rgba(255,102,0,0.9), rgba(255,102,0,0.7)), url('images/cta-bg.jpg') center/cover no-repeat;">
+    <section class="section cta-banner cta-banner--default">
         <div class="container text-center py-16">
-            <h2 style="color: white; font-size: 2.5rem; margin-bottom: 1.5rem;">Ready to Start Your Project?</h2>
-            <p style="color: white; margin-bottom: 2rem; max-width: 800px; margin-left: auto; margin-right: auto;">
+            <h2>Ready to Start Your Project?</h2>
+            <p>
                 Get in touch with our team today to discuss your project requirements and how we can help you
                 achieve your goals.
             </p>

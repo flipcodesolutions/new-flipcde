@@ -3,18 +3,16 @@
   @section('meta_description', 'Learn about FlipCode Solutions, a software company serving Gujarat, India, Nigeria, Australia, USA, and UK with web, mobile, and custom development services.')
   @section('meta_keywords', 'about FlipCode Solutions, mobile application development company, web application company, CRM portal development, custom software development company, ecommerce site developers')
 
-
+@section('content')
    <main>
        <!-- Breadcrumb Navigation -->
 
 
        <!-- Page Banner -->
-       <section class="page-banner section"
-           style="background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('images/about-banner.jpg') center/cover no-repeat; padding: 100px 0;">
+       <section class="page-banner page-banner--about section inner-section">
            <div class="container text-center">
-               <h1 style="color: white; font-size: 3rem; margin-bottom: 1rem;">About FlipCode Solutions - Leading IT
-                   Company</h1>
-               <p style="color: white; max-width: 600px; margin: 0 auto;">
+               <h1>About FlipCode Solutions - Leading IT Company</h1>
+               <p>
                    Discover who we are, what drives us, and the passionate team powering flipcodesolutions journey to
                    success.
                </p>
@@ -79,7 +77,7 @@
        </section>
 
        <!-- Mission Vision Section -->
-       <section class="section" style="background-color: #f9f9f9;">
+       <section class="section bg-section-alt">
            <div class="container">
                <div class="grid md:grid-cols-2 gap-8">
                    <div class="card">
@@ -181,7 +179,7 @@
        </section>
 
        <!-- Team Section -->
-       <section class="section" style="background-color: #f9f9f9;">
+       <section class="section bg-section-alt">
            <div class="container">
                <div class="text-center mb-8">
                    <h3 class="section-subtitle">Meet The Team</h3>
@@ -278,16 +276,13 @@
        </section>
 
        <!-- CTA Section -->
-       <section class="section"
-           style="background: linear-gradient(rgba(255,102,0,0.9), rgba(255,102,0,0.7)), url('images/cta-bg.jpg') center/cover no-repeat;">
+       <section class="section cta-banner cta-banner--default">
            <div class="container text-center">
-               <h2 style="color: white; font-size: 2.5rem; margin-bottom: 1.5rem;">Ready to Transform Your Business?
-               </h2>
-               <p style="color: white; margin-bottom: 2rem; max-width: 800px; margin-left: auto; margin-right: auto;">
-                   Partner with FlipCode to leverage cutting-edge technology solutions tailored to your unique business
+               <h2>Ready to Transform Your Business?</h2>
+               <p>Partner with FlipCode to leverage cutting-edge technology solutions tailored to your unique business
                    needs.</p>
-               <a href="{{ route('visitor.contact') }}" class="btn" class=" font-semibold"
-                   style="border: white 1px solid ; color: white;">Contact Us Today</a>
+               <a href="{{ route('visitor.contact') }}" class="btn btn-outline">Contact Us Today</a>
            </div>
        </section>
    </main>
+@endsection

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Projects;
 use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\File;
 
 class ProjectsController extends Controller
@@ -37,6 +38,8 @@ class ProjectsController extends Controller
         $this->applyUploadedImages($request, $project, false);
 
         $project->save();
+        Cache::forget('visitor_projects');
+        Cache::forget("visitor_project_{$project->id}");
 
         return redirect()->route('projects.index')->with('success', 'project added successfully!');
     }
@@ -66,6 +69,8 @@ class ProjectsController extends Controller
         $this->applyUploadedImages($request, $project, true);
 
         $project->save();
+        Cache::forget('visitor_projects');
+        Cache::forget("visitor_project_{$project->id}");
 
         return redirect()->back()->with('success', 'Project updated successfully!');
     }
@@ -77,7 +82,9 @@ class ProjectsController extends Controller
             foreach (self::IMAGE_FIELDS as $field) {
                 $this->deletePublicFile($project->{$field});
             }
+            Cache::forget("visitor_project_{$project->id}");
             $project->delete();
+            Cache::forget('visitor_projects');
         }
 
         return redirect()->route('projects.index')->with('success', 'Project deleted successfully!');
