@@ -74,6 +74,10 @@ body {
   transition: border-color 0.3s;
 }
 
+.page-banner {
+  background-color: #4c4c4c !important;
+}
+
 .form-control:focus {
   border-color: var(--primary-color);
   outline: none;

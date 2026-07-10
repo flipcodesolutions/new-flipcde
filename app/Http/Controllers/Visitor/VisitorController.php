@@ -11,6 +11,7 @@ use App\Models\NewsLetters;
 use App\Models\Projects;
 use App\Models\Services;
 use App\Models\Technology;
+use App\Services\LocalSeoService;
 use App\Services\ServiceService;
 use App\Services\TechnologyService;
 use Illuminate\Support\Facades\Cache;
@@ -249,5 +250,26 @@ class VisitorController extends Controller
         });
 
         return view('Visitor.technology.technology', compact('technology'));
+    }
+
+    public function locations(LocalSeoService $localSeoService)
+    {
+        $pages = $localSeoService->allPages();
+
+        return view('Visitor.local.index', compact('pages'));
+    }
+
+    public function localPage(string $slug, LocalSeoService $localSeoService)
+    {
+        $page = $localSeoService->getPage($slug);
+
+        if (!$page) {
+            abort(404);
+        }
+
+        $related = $localSeoService->relatedPages($page);
+        $structuredDataSchemas = $localSeoService->structuredDataSchemas($page);
+
+        return view('Visitor.local.page', compact('page', 'related', 'structuredDataSchemas'));
     }
 }

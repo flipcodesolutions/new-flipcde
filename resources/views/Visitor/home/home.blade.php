@@ -1,7 +1,7 @@
    @extends('Visitor.layouts.app')
-   @section('title', 'Mobile App, Web App, CRM & Ecommerce Development | FlipCode Solutions')
-   @section('meta_description', 'FlipCode Solutions builds mobile apps, web apps, CRM portals, and custom software for businesses in Gujarat, India, Nigeria, Australia, USA, and UK.')
-   @section('meta_keywords', 'mobile application development, web application development, CRM development, portal development, custom software development, ecommerce website development, FlipCode Solutions')
+   @section('title', 'IT Company in Surendranagar | Web & Mobile App Development | FlipCode Solutions')
+   @section('meta_description', 'FlipCode Solutions is a leading IT company in Surendranagar, Gujarat offering web development, mobile apps, ERP, CRM & custom software since 2010. Call +91 9979 404044.')
+   @section('meta_keywords', 'IT company in Surendranagar, software company Surendranagar, web development Surendranagar, mobile app development Surendranagar, FlipCode Solutions Gujarat')
 
    @push('preload')
        <link rel="preload" as="image" href="{{ asset('visitor/images/herosection.png') }}" fetchpriority="high">
@@ -14,11 +14,8 @@
                <div class="container">
                    <div class="grid md:grid-cols-2 items-center gap-8">
                        <header class="hero-content">
-                           <h1 class="section-title">Empowering Businesses With Future-Ready Digital Solutions FlipCode
-                               IT Services</h1>
-                           <p class="mb-8 text-lg text-gray-600">Harness the power of AI, automation, and cutting-edge
-                               technology to unlock growth, efficiency, and innovation. Our team builds scalable solutions
-                               tailored to transform your business vision into reality.</p>
+                           <h1 class="section-title">IT Company in Surendranagar — Web, Mobile & Custom Software Development</h1>
+                           <p class="mb-8 text-lg text-gray-600">FlipCode Solutions Pvt. Ltd. is a trusted <a href="{{ route('visitor.local', 'it-company-in-surendranagar') }}" class="text-primary hover:underline">IT company in Surendranagar</a>, Gujarat. We build <a href="{{ route('visitor.local', 'web-development-company-in-surendranagar') }}" class="text-primary hover:underline">websites</a>, <a href="{{ route('visitor.local', 'mobile-app-development-company-in-surendranagar') }}" class="text-primary hover:underline">mobile apps</a>, ERP, CRM, and custom software for startups and enterprises across India and globally.</p>
                            <div class="flex flex-col sm:flex-row gap-4">
                                <a href="{{ route('visitor.contact') }}" class="btn btn-primary"
                                    aria-label="Get started with FlipCode services">Get Started</a>
@@ -513,6 +510,40 @@
                        @endforeach
 
 
+                   </div>
+               </div>
+           </section>
+
+           <!-- Local SEO — Surendranagar IT Services -->
+           <section id="locations" class="section">
+               <div class="container">
+                   <header class="text-center mb-12">
+                       <h2 class="section-subtitle">Based in Surendranagar, Gujarat</h2>
+                       <h3 class="section-title">IT & Software Services Near You</h3>
+                       <p class="text-lg text-gray-600 max-w-2xl mx-auto">FlipCode Solutions is your local IT partner in Surendranagar. Explore our services by category.</p>
+                   </header>
+                   <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                       <a href="{{ route('visitor.local', 'it-company-in-surendranagar') }}" class="card hover:shadow-lg transition-shadow">
+                           <div class="card-body">
+                               <h4 class="font-bold text-primary mb-2">IT Company in Surendranagar</h4>
+                               <p class="text-gray-600 text-sm">Full-service IT company offering web, mobile, ERP, CRM & custom software development.</p>
+                           </div>
+                       </a>
+                       <a href="{{ route('visitor.local', 'web-development-company-in-surendranagar') }}" class="card hover:shadow-lg transition-shadow">
+                           <div class="card-body">
+                               <h4 class="font-bold text-primary mb-2">Web Development Company</h4>
+                               <p class="text-gray-600 text-sm">Responsive websites, web apps & e-commerce stores built with Laravel, React & Node.js.</p>
+                           </div>
+                       </a>
+                       <a href="{{ route('visitor.local', 'mobile-app-development-company-in-surendranagar') }}" class="card hover:shadow-lg transition-shadow">
+                           <div class="card-body">
+                               <h4 class="font-bold text-primary mb-2">Mobile App Development</h4>
+                               <p class="text-gray-600 text-sm">Android & iOS apps with React Native and Flutter for Gujarat businesses.</p>
+                           </div>
+                       </a>
+                   </div>
+                   <div class="text-center mt-8">
+                       <a href="{{ route('visitor.locations') }}" class="btn btn-outline">View All Locations</a>
                    </div>
                </div>
            </section>

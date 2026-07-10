@@ -9,13 +9,11 @@
 
 
        <!-- Page Banner -->
-       <section class="page-banner page-banner--about section inner-section">
-           <div class="container text-center">
-               <h1>About FlipCode Solutions - Leading IT Company</h1>
-               <p>
-                   Discover who we are, what drives us, and the passionate team powering flipcodesolutions journey to
-                   success.
-               </p>
+       <section class="page-banner page-banner--about section">
+           <div class="container">
+               <h1>About FlipCode Solutions</h1>
+               <p class="page-banner__subtitle">Leading IT Company in Surendranagar, Gujarat</p>
+               <p>Discover who we are, what drives us, and the passionate team powering FlipCode Solutions on its journey to success.</p>
            </div>
        </section>
 

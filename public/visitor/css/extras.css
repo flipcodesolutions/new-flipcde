@@ -7,8 +7,15 @@
 .prose table{width:100%;border-collapse:collapse;margin:1rem 0}.prose td,.prose th{border:1px solid #e5e7eb;padding:.5rem}
 .border-red-500{border-color:#ef4444}.text-red-500{color:#ef4444}.fa-3x{font-size:3em}.fa-spin{animation:fa-spin 1s linear infinite}
 @keyframes fa-spin{to{transform:rotate(360deg)}}
-.page-banner{padding:5rem 0;background:linear-gradient(rgba(0,0,0,.7),rgba(0,0,0,.7)),#4c4c4c center/cover no-repeat;color:#fff;text-align:center}
-.page-banner h1{color:#fff;font-size:clamp(1.75rem,4vw,3rem);margin-bottom:1rem}.page-banner p{color:#fff;max-width:650px;margin:0 auto}
+.breadcrumb-nav{color:#4C4C4C;font-size:.875rem;line-height:1.5}
+.breadcrumb-nav a{color:#4C4C4C;text-decoration:none;transition:color .2s ease}
+.breadcrumb-nav a:hover{color:#ff6600;text-decoration:underline}
+.breadcrumb-nav span{color:#4C4C4C}
+.page-banner{padding:7rem 0 5rem;background:linear-gradient(rgba(0,0,0,.7),rgba(0,0,0,.7)),#4c4c4c center/cover no-repeat;color:#fff;text-align:center}
+.page-banner .container{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.page-banner h1{color:#fff;font-size:clamp(1.75rem,4vw,3rem);margin:0 auto 1rem;max-width:52rem;line-height:1.25;text-wrap:balance}
+.page-banner p{color:#fff;max-width:42rem;margin:0 auto;line-height:1.65;text-align:center;text-wrap:pretty}
+.page-banner__subtitle{display:block;font-size:clamp(1rem,2.2vw,1.25rem);font-weight:500;margin-bottom:1rem;opacity:.95;max-width:42rem;line-height:1.5;text-wrap:balance}
 .page-banner--about{background-image:linear-gradient(rgba(0,0,0,.7),rgba(0,0,0,.7)),url(/images/about-banner.jpg)}
 .page-banner--blog{background-image:linear-gradient(rgba(0,0,0,.7),rgba(0,0,0,.7)),url(/images/blog-banner.jpg)}
 .page-banner--career{background-image:linear-gradient(rgba(0,0,0,.7),rgba(0,0,0,.7)),url(/images/career-banner.jpg)}

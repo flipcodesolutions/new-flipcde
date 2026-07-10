@@ -26,7 +26,9 @@
     <meta name="content-language" content="en">
     <meta name="revisit-after" content="7 days">
     <meta name="geo.region" content="IN-GJ">
-    <meta name="geo.placename" content="Gujarat, India">
+    <meta name="geo.placename" content="Surendranagar, Gujarat, India">
+    <meta name="geo.position" content="22.7284;71.6370">
+    <meta name="ICBM" content="22.7284, 71.6370">
     <meta name="distribution" content="global">
 
     <!-- Open Graph Meta Tags -->
@@ -63,6 +65,21 @@
                 "name": "FlipCode Solutions Private Limited",
                 "url": "https://flipcodesolutions.com",
                 "logo": "https://flipcodesolutions.com/images/logo.webp",
+                "description": "IT company in Surendranagar, Gujarat offering web development, mobile app development, custom software, ERP, CRM, and SaaS solutions since 2010.",
+                "foundingDate": "2010",
+                "address": {
+                    "@type": "PostalAddress",
+                    "streetAddress": "Nr. Panama Sales, Dalmill Road",
+                    "addressLocality": "Surendranagar",
+                    "addressRegion": "Gujarat",
+                    "postalCode": "363001",
+                    "addressCountry": "IN"
+                },
+                "geo": {
+                    "@type": "GeoCoordinates",
+                    "latitude": 22.7284,
+                    "longitude": 71.6370
+                },
                 "contactPoint": [{
                     "@type": "ContactPoint",
                     "telephone": "+91-9979404044",
@@ -78,6 +95,45 @@
                     {"@type": "Country", "name": "United States"},
                     {"@type": "Country", "name": "United Kingdom"}
                 ],
+                "sameAs": [
+                    "https://www.facebook.com/flipcodesolutions",
+                    "https://www.linkedin.com/company/flipcode-solutions-private-limited/",
+                    "https://www.instagram.com/flipcodesolutions"
+                ]
+            }
+        </script>
+    @endverbatim
+    @verbatim
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@type": "LocalBusiness",
+                "@id": "https://flipcodesolutions.com/#localbusiness",
+                "name": "FlipCode Solutions Pvt. Ltd.",
+                "image": "https://flipcodesolutions.com/images/logo.webp",
+                "url": "https://flipcodesolutions.com",
+                "telephone": "+91-9979404044",
+                "email": "contact@flipcodesolutions.com",
+                "priceRange": "$$",
+                "address": {
+                    "@type": "PostalAddress",
+                    "streetAddress": "Nr. Panama Sales, Dalmill Road",
+                    "addressLocality": "Surendranagar",
+                    "addressRegion": "Gujarat",
+                    "postalCode": "363001",
+                    "addressCountry": "IN"
+                },
+                "geo": {
+                    "@type": "GeoCoordinates",
+                    "latitude": 22.7284,
+                    "longitude": 71.6370
+                },
+                "openingHoursSpecification": [{
+                    "@type": "OpeningHoursSpecification",
+                    "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"],
+                    "opens": "10:30",
+                    "closes": "19:30"
+                }],
                 "sameAs": [
                     "https://www.facebook.com/flipcodesolutions",
                     "https://www.linkedin.com/company/flipcode-solutions-private-limited/",
@@ -134,7 +190,7 @@
 
     <footer role="contentinfo" class="bg-secondary text-white py-12">
         <div class="container">
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 mb-8">
                 <section class="lg:col-span-2">
                     <h4 class="text-xl font-bold mb-4 text-primary">FlipCode Solutions Private Limited</h4>
                     <p class="mb-4 text-gray-300">Flipcode Solutions
@@ -177,9 +233,27 @@
                         </li>
                         <li><a href="{{ route('visitor.blog') }}"
                                 class="text-gray-300 hover:text-primary transition-colors duration-300">Blog</a></li>
+                        <li><a href="{{ route('visitor.locations') }}"
+                                class="text-gray-300 hover:text-primary transition-colors duration-300">Locations</a></li>
                         <li><a href="{{ route('visitor.contact') }}"
                                 class="text-gray-300 hover:text-primary transition-colors duration-300">Contact</a>
                         </li>
+                    </ul>
+                </nav>
+
+                <nav aria-label="Local IT services">
+                    <h4 class="text-lg font-semibold mb-4 text-primary">Surendranagar IT Services</h4>
+                    <ul role="list" class="space-y-2">
+                        <li><a href="{{ route('visitor.local', 'it-company-in-surendranagar') }}"
+                                class="text-gray-300 hover:text-primary transition-colors duration-300">IT Company in Surendranagar</a></li>
+                        <li><a href="{{ route('visitor.local', 'web-development-company-in-surendranagar') }}"
+                                class="text-gray-300 hover:text-primary transition-colors duration-300">Web Development Surendranagar</a></li>
+                        <li><a href="{{ route('visitor.local', 'mobile-app-development-company-in-surendranagar') }}"
+                                class="text-gray-300 hover:text-primary transition-colors duration-300">Mobile App Development</a></li>
+                        <li><a href="{{ route('visitor.local', 'software-company-in-surendranagar') }}"
+                                class="text-gray-300 hover:text-primary transition-colors duration-300">Software Company</a></li>
+                        <li><a href="{{ route('visitor.local', 'software-development-company-in-gujarat') }}"
+                                class="text-gray-300 hover:text-primary transition-colors duration-300">Software Company Gujarat</a></li>
                     </ul>
                 </nav>
 

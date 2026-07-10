@@ -40,6 +40,7 @@ Route::get('/blog-detail/{id}', [VisitorController::class, 'blogDetail'])->name(
 Route::get('/contact', [VisitorController::class, 'contact'])->name('visitor.contact');
 Route::post('/contact-form', [VisitorController::class, 'contactStore'])->name('visitor.contactStore');
 Route::post('/newsletter/subscribe', [VisitorController::class, 'newsletterSubscribe'])->name('visitor.newsletterSubscribe');
+Route::get('/locations', [VisitorController::class, 'locations'])->name('visitor.locations');
 
 Route::get('/sitemap.xml', function () {
     $xml = Cache::remember('sitemap_xml', now()->addHours(12), function () {
@@ -50,7 +51,14 @@ Route::get('/sitemap.xml', function () {
             route('visitor.career'),
             route('visitor.blog'),
             route('visitor.contact'),
+            route('visitor.locations'),
         ])->map(fn ($url) => ['loc' => $url, 'lastmod' => now()->toDateString()]);
+
+        $localUrls = collect(array_keys(config('seo_local.pages', [])))
+            ->map(fn (string $slug) => [
+                'loc' => route('visitor.local', $slug),
+                'lastmod' => now()->toDateString(),
+            ]);
 
         $serviceUrls = Services::query()
             ->whereNotNull('slug')
@@ -77,6 +85,7 @@ Route::get('/sitemap.xml', function () {
             ]);
 
         $allUrls = $urls
+            ->merge($localUrls)
             ->merge($serviceUrls)
             ->merge($technologyUrls)
             ->merge($blogUrls)
@@ -140,3 +149,8 @@ Route::middleware('auth')->group(function () {
     Route::post('career/update', [CareerController::class, 'update'])->name('career.update');
     Route::get('career/delete/{id?}', [CareerController::class, 'delete'])->name('career.delete');
 });
+
+// Local SEO landing pages (must be last — slug constraint prevents route conflicts)
+Route::get('/{slug}', [VisitorController::class, 'localPage'])
+    ->where('slug', implode('|', array_keys(config('seo_local.pages', []))))
+    ->name('visitor.local');

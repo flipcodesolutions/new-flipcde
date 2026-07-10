@@ -1,8 +1,7 @@
  @extends('Visitor.layouts.app')
- @section('title', 'Contact FlipCode Solutions - Get in Touch | Web & App Development Company India')
+ @section('title', 'Contact FlipCode Solutions Surendranagar | IT Company Gujarat')
  @section('meta_description',
-     'Contact FlipCode Solutions for mobile application development, web application
-     development, CRM portal systems, custom software development, and ecommerce website services.')
+     'Contact FlipCode Solutions, IT company in Surendranagar, Gujarat. Web development, mobile apps & custom software. Call +91 9979 404044 or visit Dalmill Road office.')
  @section('meta_keywords',
      'contact FlipCode Solutions, mobile application development company, web application company
      India, CRM portal development, custom software development, ecommerce website development')
