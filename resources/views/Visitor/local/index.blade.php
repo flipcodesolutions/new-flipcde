@@ -6,14 +6,12 @@
 
 @section('content')
 <main>
-    <section class="page-banner section">
-        <div class="container text-center">
-            <h1 style="color: white; font-size: 2.5rem; margin-bottom: 1rem;">FlipCode Solutions — IT Services by Location</h1>
-            <p style="color: white; max-width: 700px; margin: 0 auto;">
-                Find FlipCode Solutions IT and software development services in Surendranagar, Gujarat, and across India.
-            </p>
-        </div>
-    </section>
+    @include('Visitor.partials.inner-hero', [
+        'eyebrow' => 'Locations',
+        'title' => 'IT services by location',
+        'text' => 'Find FlipCode Solutions IT and software development services in Surendranagar, Gujarat, and across India.',
+        'current' => 'Locations',
+    ])
 
     <section class="section">
         <div class="container">

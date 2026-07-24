@@ -62,19 +62,33 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const header = document.querySelector(".header");
     if (header) {
-        window.addEventListener("scroll", function () {
+        const syncHeaderScroll = () => {
             header.classList.toggle("scrolled", window.scrollY > 50);
-        });
+        };
+        syncHeaderScroll();
+        window.addEventListener("scroll", syncHeaderScroll, { passive: true });
+    }
+
+    const heroRotate = document.querySelector(".hero-showcase__rotate");
+    if (heroRotate && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const words = heroRotate.querySelectorAll(".hero-showcase__rotate-word");
+        let index = 0;
+        setInterval(() => {
+            words[index].classList.remove("is-active");
+            index = (index + 1) % words.length;
+            words[index].classList.add("is-active");
+        }, 2800);
     }
 
     const statNumbers = document.querySelectorAll(".stat-number");
     if (statNumbers.length > 0) {
         const animateCounter = (element, start, end, duration) => {
+            const suffix = element.getAttribute("data-suffix") || "+";
             let startTimestamp = null;
             const step = (timestamp) => {
                 if (!startTimestamp) startTimestamp = timestamp;
                 const progress = Math.min((timestamp - startTimestamp) / duration, 1);
-                element.textContent = Math.floor(progress * (end - start) + start) + "+";
+                element.textContent = Math.floor(progress * (end - start) + start) + suffix;
                 if (progress < 1) window.requestAnimationFrame(step);
             };
             window.requestAnimationFrame(step);
@@ -94,5 +108,41 @@ document.addEventListener("DOMContentLoaded", function () {
         );
 
         statNumbers.forEach((stat) => observer.observe(stat));
+    }
+
+    const revealElements = document.querySelectorAll(".ab-reveal, .sv-reveal, .bl-reveal, .cd-reveal, .pd-reveal, .bd-reveal, .ls-reveal");
+    if (revealElements.length > 0 && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const revealObserver = new IntersectionObserver(
+            (entries, obs) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("is-visible");
+                        obs.unobserve(entry.target);
+                    }
+                });
+            },
+            { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+        );
+        revealElements.forEach((el) => revealObserver.observe(el));
+    } else {
+        revealElements.forEach((el) => el.classList.add("is-visible"));
+    }
+
+    const testimonialWrap = document.querySelector(".ab-testimonials__wrap");
+    if (testimonialWrap) {
+        const track = testimonialWrap.querySelector(".ab-testimonials__track");
+        const prevBtn = testimonialWrap.querySelector(".ab-testimonials__nav--prev");
+        const nextBtn = testimonialWrap.querySelector(".ab-testimonials__nav--next");
+
+        const scrollTrack = (direction) => {
+            if (!track) return;
+            const card = track.querySelector(".ab-testimonial");
+            const gap = parseFloat(getComputedStyle(track).gap) || 20;
+            const amount = card ? card.offsetWidth + gap : track.clientWidth * 0.85;
+            track.scrollBy({ left: direction * amount, behavior: "smooth" });
+        };
+
+        if (prevBtn) prevBtn.addEventListener("click", () => scrollTrack(-1));
+        if (nextBtn) nextBtn.addEventListener("click", () => scrollTrack(1));
     }
 });

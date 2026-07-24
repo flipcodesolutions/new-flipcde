@@ -5,16 +5,12 @@
 @section('meta_keywords', ucfirst($technology->title) . ' development, mobile application development, web application development, CRM portal software, custom software development, ecommerce site development')
 @section('content')
     <main>
-        <!-- Page Banner -->
-        <section class="page-banner section"
-            style="background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('{{ asset('images/service-banner.jpg') }}') center/cover no-repeat; padding: 100px 0;">
-            <div class="container text-center">
-                <h1 class="text-white text-4xl md:text-5xl font-bold mb-4">{{ ucfirst($technology->title) }}</h1>
-                <p class="text-white max-w-2xl mx-auto">
-                    Discover the cutting-edge technology solutions that drive innovation and success for your business.
-                </p>
-            </div>
-        </section>
+        @include('Visitor.partials.inner-hero', [
+            'eyebrow' => 'Technology',
+            'title' => ucfirst($technology->title),
+            'text' => 'Discover cutting-edge technology solutions that drive innovation and success for your business.',
+            'current' => ucfirst($technology->title),
+        ])
 
         <!-- Technology Overview -->
         <section class="section">

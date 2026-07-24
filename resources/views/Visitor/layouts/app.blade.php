@@ -171,7 +171,8 @@
     @php $assetV = \App\Helpers\Util::assetVersion('visitor/css/style.css'); @endphp
     <style>
         *,:after,:before{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif;color:#5c5c5c;line-height:1.5}
-        .container{width:100%;max-width:80rem;margin:0 auto;padding:0 1rem}header[role=banner]{position:fixed;top:0;left:0;width:100%;z-index:50;background:hsla(0,0%,100%,.92);backdrop-filter:blur(4px);box-shadow:0 1px 2px rgba(0,0,0,.05)}
+        .container{width:100%;max-width:80rem;margin:0 auto;padding:0 1rem}header[role=banner]{position:fixed;top:0;left:0;width:100%;z-index:50}
+`        .site-header--solid,.site-header--hero{background:hsla(0,0%,100%,.92);backdrop-filter:blur(4px)}.site-header--solid{box-shadow:0 1px 2px rgba(0,0,0,.05)}
         .text-primary{color:#ff6600}.bg-primary{background-color:#ff6600}.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:.375rem;padding:.75rem 1.5rem;font-weight:500;text-decoration:none}
         .btn-primary{background:#ff6600;color:#fff}.hidden{display:none}
     </style>
@@ -188,111 +189,84 @@
     @include('Visitor.menu.menu')
     @yield('content')
 
-    <footer role="contentinfo" class="bg-secondary text-white py-12">
+    <footer class="site-footer" role="contentinfo">
         <div class="container">
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 mb-8">
-                <section class="lg:col-span-2">
-                    <h4 class="text-xl font-bold mb-4 text-primary">FlipCode Solutions Private Limited</h4>
-                    <p class="mb-4 text-gray-300">Flipcode Solutions
-                        is a premier IT solutions provider specializing in web development, mobile applications, cloud
-                        services, and more. We deliver innovative technology solutions that help businesses grow, scale,
-                        and succeed in the digital world.</p>
-                    <div class="mb-4">
-                        <p class="text-gray-300 mb-2"><i class="fas fa-map-marker-alt mr-2 text-primary"
-                                aria-hidden="true"></i> Nr. Panama Sales, Dalmill Road</p>
-                        <p class="text-gray-300 ml-6">Surendranagar, Gujarat 363001 India</p>
-                    </div>
-                    <div class="social-icons flex space-x-4" role="list" aria-label="Social media links">
+            <div class="site-footer__top">
+                <section class="site-footer__brand">
+                    <a href="{{ url('/') }}" class="site-footer__logo">
+                        <img src="{{ asset('visitor/images/logo.webp') }}" alt="FlipCode Solutions" width="160" height="40" loading="lazy" decoding="async">
+                    </a>
+                    <p class="site-footer__about">
+                        Premier IT solutions for web, mobile, cloud, and custom software — helping businesses grow and scale worldwide.
+                    </p>
+                    <div class="site-footer__social" role="list" aria-label="Social media links">
                         <a href="https://www.facebook.com/flipcodesolutions" aria-label="Follow us on Facebook"
-                            target="_blank" rel="noopener noreferrer" role="listitem"
-                            class="text-primary hover:text-white transition-colors duration-300">
+                            target="_blank" rel="noopener noreferrer" role="listitem">
                             <i class="fab fa-facebook-f" aria-hidden="true"></i>
                         </a>
                         <a href="https://www.linkedin.com/company/flipcode-solutions-private-limited/"
-                            aria-label="Connect with us on LinkedIn" role="listitem" target="_blank" rel="noopener noreferrer"
-                            class="text-primary hover:text-white transition-colors duration-300">
+                            aria-label="Connect with us on LinkedIn" target="_blank" rel="noopener noreferrer" role="listitem">
                             <i class="fab fa-linkedin-in" aria-hidden="true"></i>
                         </a>
                         <a href="https://www.instagram.com/flipcodesolutions" aria-label="Follow us on Instagram"
-                            role="listitem" target="_blank" rel="noopener noreferrer"
-                            class="text-primary hover:text-white transition-colors duration-300">
+                            target="_blank" rel="noopener noreferrer" role="listitem">
                             <i class="fab fa-instagram" aria-hidden="true"></i>
                         </a>
                     </div>
                 </section>
 
-                <nav aria-label="Quick navigation">
-                    <h4 class="text-lg font-semibold mb-4 text-primary">Quick Links</h4>
-                    <ul role="list" class="space-y-2">
-                        <li><a href="{{ route('visitor.home') }}"
-                                class="text-gray-300 hover:text-primary transition-colors duration-300">Home</a></li>
-                        <li><a href="{{ route('visitor.about') }}"
-                                class="text-gray-300 hover:text-primary transition-colors duration-300">About</a></li>
-                        <li><a href="{{ route('visitor.project') }}"
-                                class="text-gray-300 hover:text-primary transition-colors duration-300">Projects</a>
-                        </li>
-                        <li><a href="{{ route('visitor.blog') }}"
-                                class="text-gray-300 hover:text-primary transition-colors duration-300">Blog</a></li>
-                        <li><a href="{{ route('visitor.locations') }}"
-                                class="text-gray-300 hover:text-primary transition-colors duration-300">Locations</a></li>
-                        <li><a href="{{ route('visitor.contact') }}"
-                                class="text-gray-300 hover:text-primary transition-colors duration-300">Contact</a>
-                        </li>
+                <nav class="site-footer__col" aria-label="Quick navigation">
+                    <h2 class="site-footer__heading">Company</h2>
+                    <ul>
+                        <li><a href="{{ route('visitor.home') }}">Home</a></li>
+                        <li><a href="{{ route('visitor.about') }}">About</a></li>
+                        <li><a href="{{ route('visitor.project') }}">Projects</a></li>
+                        <li><a href="{{ route('visitor.blog') }}">Blog</a></li>
+                        <li><a href="{{ route('visitor.career') }}">Careers</a></li>
+                        <li><a href="{{ route('visitor.contact') }}">Contact</a></li>
                     </ul>
                 </nav>
 
-                <nav aria-label="Local IT services">
-                    <h4 class="text-lg font-semibold mb-4 text-primary">Surendranagar IT Services</h4>
-                    <ul role="list" class="space-y-2">
-                        <li><a href="{{ route('visitor.local', 'it-company-in-surendranagar') }}"
-                                class="text-gray-300 hover:text-primary transition-colors duration-300">IT Company in Surendranagar</a></li>
-                        <li><a href="{{ route('visitor.local', 'web-development-company-in-surendranagar') }}"
-                                class="text-gray-300 hover:text-primary transition-colors duration-300">Web Development Surendranagar</a></li>
-                        <li><a href="{{ route('visitor.local', 'mobile-app-development-company-in-surendranagar') }}"
-                                class="text-gray-300 hover:text-primary transition-colors duration-300">Mobile App Development</a></li>
-                        <li><a href="{{ route('visitor.local', 'software-company-in-surendranagar') }}"
-                                class="text-gray-300 hover:text-primary transition-colors duration-300">Software Company</a></li>
-                        <li><a href="{{ route('visitor.local', 'software-development-company-in-gujarat') }}"
-                                class="text-gray-300 hover:text-primary transition-colors duration-300">Software Company Gujarat</a></li>
+                <nav class="site-footer__col" aria-label="Local IT services">
+                    <h2 class="site-footer__heading">Services</h2>
+                    <ul>
+                        <li><a href="{{ route('visitor.local', 'it-company-in-surendranagar') }}">IT Company Surendranagar</a></li>
+                        <li><a href="{{ route('visitor.local', 'web-development-company-in-surendranagar') }}">Web Development</a></li>
+                        <li><a href="{{ route('visitor.local', 'mobile-app-development-company-in-surendranagar') }}">Mobile App Development</a></li>
+                        <li><a href="{{ route('visitor.local', 'software-company-in-surendranagar') }}">Software Company</a></li>
+                        <li><a href="{{ route('visitor.locations') }}">All Locations</a></li>
                     </ul>
                 </nav>
 
-                <address>
-                    <h4 class="text-lg font-semibold mb-4 text-primary">Contact Details</h4>
-                    <ul role="list" class="space-y-3">
-                        <li class="flex items-start">
-                            <i class="fas fa-envelope mr-3 text-primary mt-1" aria-hidden="true"></i>
-                            <div>
-                                <a href="mailto:contact@flipcodesolutions.com"
-                                    class="text-gray-300 hover:text-primary transition-colors duration-300 block">contact@flipcodesolutions.com</a>
-                                <a href="mailto:hr@flipcodesolutions.com"
-                                    class="text-gray-300 hover:text-primary transition-colors duration-300 block">hr@flipcodesolutions.com</a>
-                                <a href="mailto:careers@flipcodesolutions.com"
-                                    class="text-gray-300 hover:text-primary transition-colors duration-300 block">careers@flipcodesolutions.com</a>
-                            </div>
+                <section class="site-footer__col site-footer__contact">
+                    <h2 class="site-footer__heading">Get in Touch</h2>
+                    <ul>
+                        <li>
+                            <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+                            <span>Nr. Panama Sales, Dalmill Road<br>Surendranagar, Gujarat 363001</span>
                         </li>
-                        <li class="flex items-center">
-                            <i class="fas fa-phone mr-3 text-primary" aria-hidden="true"></i>
-                            <a href="tel:+919979404044"
-                                class="text-gray-300 hover:text-primary transition-colors duration-300">+91 9979
-                                404044</a>
+                        <li>
+                            <i class="fas fa-phone" aria-hidden="true"></i>
+                            <a href="tel:+919979404044">+91 9979 404044</a>
                         </li>
-                        <li class="flex items-center">
-                            <i class="fas fa-clock mr-3 text-primary" aria-hidden="true"></i>
-                            <span class="text-gray-300">Mon-Fri: 10:30 AM - 7:30 PM</span>
+                        <li>
+                            <i class="fas fa-envelope" aria-hidden="true"></i>
+                            <a href="mailto:contact@flipcodesolutions.com">contact@flipcodesolutions.com</a>
+                        </li>
+                        <li>
+                            <i class="fas fa-clock" aria-hidden="true"></i>
+                            <span>Mon–Fri: 10:30 AM – 7:30 PM</span>
                         </li>
                     </ul>
-                </address>
+                    <a href="{{ route('visitor.contact') }}" class="site-footer__cta">Talk to Us →</a>
+                </section>
             </div>
 
-            <div class="border-t border-gray-800 pt-8">
-                <div class="flex flex-col md:flex-row justify-between items-center">
-                    <p class="text-gray-400 text-sm mb-4 md:mb-0">&copy; {{ date('Y') }} FlipCode Solutions Private
-                        Limited. All Rights Reserved.</p>
-                    <div class="flex space-x-6 text-sm">
-                        <a href="{{ url('/sitemap.xml') }}"
-                            class="text-gray-400 hover:text-primary transition-colors duration-300">Sitemap</a>
-                    </div>
+            <div class="site-footer__bottom">
+                <p>&copy; {{ date('Y') }} FlipCode Solutions Private Limited. All rights reserved.</p>
+                <div class="site-footer__bottom-links">
+                    <a href="{{ url('/sitemap.xml') }}">Sitemap</a>
+                    <a href="{{ route('visitor.contact') }}">Support</a>
                 </div>
             </div>
         </div>

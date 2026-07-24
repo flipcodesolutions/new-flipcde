@@ -7,268 +7,259 @@
      India, CRM portal development, custom software development, ecommerce website development')
  @section('og_title', 'Contact FlipCode Solutions - Web & Mobile App Development Experts')
  @section('og_description',
-     'Get in touch with FlipCode Solutions Pvt. Ltd. for web and mobile app development
-     services.')
+     'Get in touch with FlipCode Solutions Pvt. Ltd. for web and mobile app development services.')
  @section('og_image', asset('images/contact-banner.jpg'))
  @section('twitter_title', 'Contact FlipCode Solutions - Get in Touch')
  @section('twitter_description',
-     'Reach out to FlipCode Solutions Pvt. Ltd. for expert software, web, and mobile app
-     development services.')
+     'Reach out to FlipCode Solutions Pvt. Ltd. for expert software, web, and mobile app development services.')
  @section('twitter_image', asset('images/contact-banner.jpg'))
  @section('content')
      <div id="flash-messages" class="hidden"
          @if(session('success')) data-success="{{ session('success') }}" @endif
          @if($errors->any()) data-error="{{ $errors->first() }}" @endif
-         @if(session('newsletter_success')) data-newsletter-success="{{ session('newsletter_success') }}" @endif
-         @if(isset($errors) && $errors->hasBag('newsletter') && $errors->newsletter->has('email')) data-newsletter-error="{{ $errors->newsletter->first('email') }}" @endif
      ></div>
-     <main>
 
-
-
-
-         <!-- Page Banner -->
-         <section class="page-banner page-banner--contact section">
-             <div class="container text-center">
-                 <h1>Contact FlipCode Solutions</h1>
-                 <p>
-                     Let's connect — our team is ready to support your IT needs.
-                 </p>
+     <main class="cp-page">
+         {{-- 1. Hero --}}
+         <section class="cp-hero" aria-labelledby="cp-hero-title">
+             <div class="cp-hero__bg" aria-hidden="true">
+                 <span class="cp-hero__orb cp-hero__orb--1"></span>
+                 <span class="cp-hero__orb cp-hero__orb--2"></span>
+                 <span class="cp-hero__grid"></span>
              </div>
-         </section>
 
-         <!-- Contact Information -->
-         <section class="section">
-             <div class="container">
-                 <div class="grid md:grid-cols-3 gap-8">
-                     <!-- Contact Card 1 -->
-                     <div class="card">
-                         <div class="card-body text-center">
-                             <div class="mb-4">
-                                 <i class="fas fa-map-marker-alt fa-3x" class="text-primary"></i>
-                             </div>
-                             <h3 class="text-xl font-bold mb-2">Our Location</h3>
-                             <p>Flipcode Solutions Private Limited<br />
-                                 Nr. Panama Sales, Dalmill Road<br />
-                                 Surendranagar,<br />
-                                 Gujarat 363001 India</p>
-                         </div>
+             <div class="container cp-hero__inner">
+                 <nav class="cp-hero__crumb" aria-label="Breadcrumb">
+                     <a href="{{ route('visitor.home') }}">Home</a>
+                     <span aria-hidden="true">›</span>
+                     <span aria-current="page">Contact</span>
+                 </nav>
+
+                 <div class="cp-hero__content">
+                     <p class="cp-hero__eyebrow">Contact FlipCode Solutions</p>
+                     <h1 id="cp-hero-title" class="cp-hero__title">Let's Build Something Amazing Together</h1>
+                     <p class="cp-hero__lead">
+                         Share your vision with our team. We design and deliver web, mobile, and custom software that helps businesses grow with confidence.
+                     </p>
+                     <a href="#cp-contact-form" class="cp-hero__cta">Get In Touch</a>
+                 </div>
+
+                 <div class="cp-hero__floats" aria-hidden="true">
+                     <div class="cp-float cp-float--1">
+                         <i class="fas fa-bolt"></i>
+                         <span>24h response</span>
                      </div>
-
-                     <!-- Contact Card 2 -->
-                     <div class="card">
-                         <div class="card-body text-center">
-                             <div class="mb-4">
-                                 <i class="fas fa-envelope fa-3x" class="text-primary"></i>
-                             </div>
-                             <h3 class="text-xl font-bold mb-2">Email Us</h3>
-                             <p>contact@flipcodesolutions.com<br>hr@flipcodesolutions.com<br>careers@flipcodesolutions.com</p>
-                         </div>
+                     <div class="cp-float cp-float--2">
+                         <i class="fas fa-headset"></i>
+                         <span>Expert support</span>
                      </div>
-
-                     <!-- Contact Card 3 -->
-                     <div class="card">
-                         <div class="card-body text-center">
-                             <div class="mb-4">
-                                 <i class="fas fa-phone-alt fa-3x" class="text-primary"></i>
-                             </div>
-                             <h3 class="text-xl font-bold mb-2">Call Us</h3>
-                             <p>+91 9979 404044<br><br>Mon-Fri: 10:30 AM - 7:30 PM</p>
-                         </div>
+                     <div class="cp-float cp-float--3">
+                         <i class="fas fa-globe"></i>
+                         <span>Global clients</span>
                      </div>
                  </div>
              </div>
          </section>
 
-         <!-- Contact Form -->
-         <section class="section" style="background-color: #f9f9f9;">
+         {{-- 2. Contact information --}}
+         <section class="cp-info section" aria-label="Contact information">
              <div class="container">
-                 <div class="grid md:grid-cols-2 gap-8 items-center">
-                     <div>
-                         <h3 class="section-subtitle">Get In Touch</h3>
-                         <h2 class="section-title">Send Us A Message</h2>
-                         <p class="mb-8">Fill out the form below, and one of our representatives will get back to you as
-                             soon as possible.</p>
+                 <header class="cp-section-head">
+                     <p class="cp-kicker">Reach us</p>
+                     <h2 class="cp-heading">We're here to help</h2>
+                 </header>
 
-                        <form id="contactForm" action="{{ route('visitor.contactStore') }}" method="POST"
-                            class="space-y-4" data-contact-form>
-                             @csrf
+                 <div class="cp-info__grid">
+                     <article class="cp-info-card">
+                         <div class="cp-info-card__icon"><i class="fas fa-map-marker-alt" aria-hidden="true"></i></div>
+                         <h3>Office address</h3>
+                         <p>
+                             FlipCode Solutions Private Limited<br>
+                             Nr. Panama Sales, Dalmill Road<br>
+                             Surendranagar, Gujarat 363001
+                         </p>
+                     </article>
 
-                             <div class="grid sm:grid-cols-2 gap-4 mb-4">
-                                 <div>
-                                     <label for="firstName" class="block mb-2">First Name*</label>
-                                     <input type="text" id="firstName" name="firstName" value="{{ old('firstName') }}"
-                                         class="w-full px-4 py-2 border rounded-md @error('firstName') border-red-500 @enderror"
-                                         style="border-color: #ddd;">
-                                     @error('firstName')
-                                         <span class="text-red-500 text-sm">{{ $message }}</span>
-                                     @enderror
-                                 </div>
+                     <article class="cp-info-card">
+                         <div class="cp-info-card__icon"><i class="fas fa-phone-alt" aria-hidden="true"></i></div>
+                         <h3>Phone number</h3>
+                         <p><a href="tel:+919979404044">+91 9979 404044</a></p>
+                     </article>
 
-                                 <div>
-                                     <label for="lastName" class="block mb-2">Last Name*</label>
-                                     <input type="text" id="lastName" name="lastName" value="{{ old('lastName') }}"
-                                         class="w-full px-4 py-2 border rounded-md @error('lastName') border-red-500 @enderror"
-                                         style="border-color: #ddd;">
-                                     @error('lastName')
-                                         <span class="text-red-500 text-sm">{{ $message }}</span>
-                                     @enderror
-                                 </div>
-                             </div>
+                     <article class="cp-info-card">
+                         <div class="cp-info-card__icon"><i class="fas fa-envelope" aria-hidden="true"></i></div>
+                         <h3>Email address</h3>
+                         <p>
+                             <a href="mailto:contact@flipcodesolutions.com">contact@flipcodesolutions.com</a><br>
+                             <a href="mailto:hr@flipcodesolutions.com">hr@flipcodesolutions.com</a>
+                         </p>
+                     </article>
 
-                             <div class="mb-4">
-                                 <label for="email" class="block mb-2">Email Address*</label>
-                                 <input type="email" id="email" name="email" value="{{ old('email') }}"
-                                     class="w-full px-4 py-2 border rounded-md @error('email') border-red-500 @enderror"
-                                     style="border-color: #ddd;">
-                                 @error('email')
-                                     <span class="text-red-500 text-sm">{{ $message }}</span>
-                                 @enderror
-                             </div>
+                     <article class="cp-info-card">
+                         <div class="cp-info-card__icon"><i class="fas fa-clock" aria-hidden="true"></i></div>
+                         <h3>Business hours</h3>
+                         <p>Mon–Fri: 10:30 AM – 7:30 PM<br>Saturday &amp; Sunday: Closed</p>
+                     </article>
 
-                             <div class="mb-4">
-                                 <label for="phone" class="block mb-2">Phone Number</label>
-                                 <input type="tel" id="phone" name="phone" value="{{ old('phone') }}"
-                                     class="w-full px-4 py-2 border rounded-md @error('phone') border-red-500 @enderror"
-                                     style="border-color: #ddd;">
-                                 @error('phone')
-                                     <span class="text-red-500 text-sm">{{ $message }}</span>
-                                 @enderror
-                             </div>
-
-                             <div class="mb-4">
-                                 <label for="subject" class="block mb-2">Subject*</label>
-                                 <input type="text" id="subject" name="subject" value="{{ old('subject') }}"
-                                     class="w-full px-4 py-2 border rounded-md @error('subject') border-red-500 @enderror"
-                                     style="border-color: #ddd;">
-                                 @error('subject')
-                                     <span class="text-red-500 text-sm">{{ $message }}</span>
-                                 @enderror
-                             </div>
-
-                             <div class="mb-4">
-                                 <label for="message" class="block mb-2">Message*</label>
-                                 <textarea id="message" name="message" rows="5"
-                                     class="w-full px-4 py-2 border rounded-md @error('message') border-red-500 @enderror" style="border-color: #ddd;">{{ old('message') }}</textarea>
-                                 @error('message')
-                                     <span class="text-red-500 text-sm">{{ $message }}</span>
-                                 @enderror
-                             </div>
-
-                             @if (config('services.recaptcha.site_key'))
-                                 <div class="mb-4">
-                                     <div class="g-recaptcha" data-sitekey="{{ config('services.recaptcha.site_key') }}">
-                                     </div>
-                                     @error('g-recaptcha-response')
-                                         <span class="text-red-500 text-sm">{{ $message }}</span>
-                                     @enderror
-                                 </div>
-                             @endif
-
-                            <button type="submit" class="btn btn-primary" data-contact-submit>
-                                <span data-contact-btn-text>Send Message</span>
-                                <span data-contact-btn-loader class="hidden">
-                                    <i class="fas fa-spinner fa-spin mr-1" aria-hidden="true"></i> Sending...
-                                </span>
-                            </button>
-                         </form>
-
-
-
-                     </div>
-
-                     <div>
-                         <button type="button" class="map-facade" data-map-facade
-                             data-map-src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3679.9417299174!2d71.6270152!3d22.730407099999997!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3959418fd76eccc1%3A0xd48553a8e44d7d92!2sflipcode%20solutions!5e0!3m2!1sen!2sin!4v1757178669662!5m2!1sen!2sin"
-                             aria-label="Load Google Maps showing FlipCode Solutions location">
-                             <span><i class="fas fa-map-marker-alt text-primary fa-3x mb-2"></i><br>Click to load map</span>
-                         </button>
-                     </div>
+                     <article class="cp-info-card cp-info-card--social">
+                         <div class="cp-info-card__icon"><i class="fas fa-share-alt" aria-hidden="true"></i></div>
+                         <h3>Social media</h3>
+                         <div class="cp-social" role="list" aria-label="Social media links">
+                             <a href="https://www.facebook.com/flipcodesolutions" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                             <a href="https://www.linkedin.com/company/flipcode-solutions-private-limited/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                             <a href="https://www.instagram.com/flipcodesolutions" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                         </div>
+                     </article>
                  </div>
              </div>
          </section>
 
-         <!-- FAQ Section -->
-         <section class="section">
+         {{-- 3. Contact form --}}
+         <section class="cp-form-section section" id="cp-contact-form" aria-labelledby="cp-form-title">
              <div class="container">
-                 <div class="text-center mb-8">
-                     <h3 class="section-subtitle">FAQ</h3>
-                     <h2 class="section-title">Frequently Asked Questions</h2>
-                 </div>
+                 <div class="cp-form-wrap">
+                     <header class="cp-form-wrap__head">
+                         <p class="cp-kicker">Start a conversation</p>
+                         <h2 id="cp-form-title" class="cp-heading">Send us a message</h2>
+                         <p class="cp-lead">Tell us about your project goals. We'll review your request and respond with clear next steps.</p>
+                     </header>
 
-                 <div class="grid md:grid-cols-2 gap-8">
-                     <!-- FAQ Item 1 -->
-                     <div class="card">
-                         <div class="card-body">
-                             <h4 class="text-xl font-bold mb-2">How quickly can you respond to inquiries?</h4>
-                             <p>We aim to respond to all inquiries within 24 hours during business days. For urgent
-                                 matters, we recommend calling our support line.</p>
+                     <div id="cp-form-alert" class="cp-alert hidden" role="alert" aria-live="polite"></div>
+
+                     <form id="contactForm" class="cp-form" action="{{ route('visitor.contactStore') }}" method="POST"
+                         data-contact-form novalidate>
+                         @csrf
+                         <input type="hidden" name="firstName" id="firstName" value="{{ old('firstName') }}">
+                         <input type="hidden" name="lastName" id="lastName" value="{{ old('lastName') }}">
+
+                         <div class="cp-form__grid">
+                             <div class="cp-float-field">
+                                 <input type="text" id="fullName" name="fullName" autocomplete="name" placeholder=" "
+                                     value="{{ old('fullName', trim(old('firstName') . ' ' . old('lastName'))) }}"
+                                     class="cp-float-input @error('firstName') is-invalid @enderror @error('lastName') is-invalid @enderror"
+                                     data-validate="required" required aria-describedby="fullName-error">
+                                 <label for="fullName">Full name *</label>
+                                 <span id="fullName-error" class="cp-field-error">
+                                     @error('firstName'){{ $message }}@enderror
+                                     @error('lastName'){{ $message }}@enderror
+                                 </span>
+                             </div>
+
+                             <div class="cp-float-field">
+                                 <input type="email" id="email" name="email" autocomplete="email" placeholder=" "
+                                     value="{{ old('email') }}"
+                                     class="cp-float-input @error('email') is-invalid @enderror"
+                                     data-validate="email" required aria-describedby="email-error">
+                                 <label for="email">Email address *</label>
+                                 <span id="email-error" class="cp-field-error">@error('email'){{ $message }}@enderror</span>
+                             </div>
+
+                             <div class="cp-float-field">
+                                 <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder=" "
+                                     value="{{ old('phone') }}"
+                                     class="cp-float-input @error('phone') is-invalid @enderror"
+                                     data-validate="phone" required aria-describedby="phone-error">
+                                 <label for="phone">Phone number *</label>
+                                 <span id="phone-error" class="cp-field-error">@error('phone'){{ $message }}@enderror</span>
+                             </div>
+
+                             <div class="cp-float-field">
+                                 <input type="text" id="company" name="company" autocomplete="organization" placeholder=" "
+                                     value="{{ old('company') }}" class="cp-float-input">
+                                 <label for="company">Company name</label>
+                             </div>
+
+                             <div class="cp-float-field cp-float-field--full">
+                                 <input type="text" id="subject" name="subject" placeholder=" "
+                                     value="{{ old('subject') }}"
+                                     class="cp-float-input @error('subject') is-invalid @enderror"
+                                     data-validate="required" required aria-describedby="subject-error">
+                                 <label for="subject">Subject *</label>
+                                 <span id="subject-error" class="cp-field-error">@error('subject'){{ $message }}@enderror</span>
+                             </div>
+
+                             <div class="cp-float-field cp-float-field--full">
+                                 <textarea id="message" name="message" rows="5" placeholder=" "
+                                     class="cp-float-input cp-float-input--area @error('message') is-invalid @enderror"
+                                     data-validate="required" required aria-describedby="message-error">{{ old('message') }}</textarea>
+                                 <label for="message">Message *</label>
+                                 <span id="message-error" class="cp-field-error">@error('message'){{ $message }}@enderror</span>
+                             </div>
                          </div>
-                     </div>
 
-                     <!-- FAQ Item 2 -->
-                     <div class="card">
-                         <div class="card-body">
-                             <h4 class="text-xl font-bold mb-2">Do you offer consultations before starting a project?
-                             </h4>
-                             <p>Yes, we provide free initial consultations to understand your requirements and provide
-                                 appropriate recommendations.</p>
-                         </div>
-                     </div>
+                         @if (config('services.recaptcha.site_key'))
+                             <div class="cp-recaptcha">
+                                 <div class="g-recaptcha" data-sitekey="{{ config('services.recaptcha.site_key') }}"></div>
+                                 @error('g-recaptcha-response')
+                                     <span class="cp-field-error">{{ $message }}</span>
+                                 @enderror
+                             </div>
+                         @endif
 
-                     <!-- FAQ Item 3 -->
-                     <div class="card">
-                         <div class="card-body">
-                             <h4 class="text-xl font-bold mb-2">Can I request a quote for my project?</h4>
-                             <p>Absolutely! Fill out our contact form with details about your project, and we'll provide
-                                 a custom quote tailored to your needs.</p>
-                         </div>
-                     </div>
-
-                     <!-- FAQ Item 4 -->
-                     <div class="card">
-                         <div class="card-body">
-                             <h4 class="text-xl font-bold mb-2">Do you work with clients internationally?</h4>
-                             <p>Yes, we work with clients globally. We have experience collaborating with businesses
-                                 across different time zones and countries.</p>
-                         </div>
-                     </div>
-                 </div>
-             </div>
-         </section>
-
-         <!-- Newsletter -->
-         <section class="section" style="background-color: #f9f9f9;">
-             <div class="container">
-                 <div class="text-center mb-8">
-                     <h3 class="section-subtitle">Stay Updated</h3>
-                     <h2 class="section-title">Subscribe to Our Newsletter</h2>
-                     <p class="mb-8 max-w-2xl mx-auto">Get the latest updates, news, and insights from FlipCode delivered
-                         directly to your inbox.</p>
-                 </div>
-
-                 <form id="newsletterForm" action="{{ route('visitor.newsletterSubscribe') }}" method="POST"
-                     class="max-w-md mx-auto" data-newsletter-form>
-                     @csrf
-                     <div class="flex gap-4">
-                         <input type="email" name="email" value="{{ old('email') }}"
-                             placeholder="Your Email Address" required
-                             class="w-full px-4 py-3 border rounded-md @error('email', 'newsletter') border-red-500 @enderror"
-                             style="border-color: #ddd;">
-                         <button type="submit" class="btn btn-primary whitespace-nowrap" data-newsletter-submit>
-                             <span data-newsletter-btn-text>Subscribe</span>
-                             <span data-newsletter-btn-loader class="hidden">
-                                 <i class="fas fa-spinner fa-spin mr-1" aria-hidden="true"></i> Subscribing...
+                         <button type="submit" class="cp-submit" data-contact-submit>
+                             <span class="cp-submit__text" data-contact-btn-text>Send Message</span>
+                             <span class="cp-submit__loader hidden" data-contact-btn-loader aria-hidden="true">
+                                 <i class="fas fa-circle-notch fa-spin"></i> Sending...
                              </span>
                          </button>
-                     </div>
-                     {{-- @error('email', 'newsletter')
-                         <span class="text-red-500 text-sm">{{ $message }}</span>
-                     @enderror --}}
-                 </form>
+                     </form>
+                 </div>
              </div>
          </section>
 
+         {{-- 4. Google Map --}}
+         <section class="cp-map-section" aria-label="Office location map">
+             <div class="container">
+                 <div class="cp-map">
+                     <iframe
+                         title="FlipCode Solutions office location on Google Maps"
+                         src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3679.9417299174!2d71.6270152!3d22.730407099999997!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3959418fd76eccc1%3A0xd48553a8e44d7d92!2sflipcode%20solutions!5e0!3m2!1sen!2sin!4v1757178669662!5m2!1sen!2sin"
+                         loading="lazy"
+                         referrerpolicy="no-referrer-when-downgrade"
+                         allowfullscreen></iframe>
+                 </div>
+             </div>
+         </section>
+
+         {{-- 5. FAQ accordion --}}
+         <section class="cp-faq section" aria-labelledby="cp-faq-title">
+             <div class="container">
+                 <header class="cp-section-head">
+                     <p class="cp-kicker">FAQ</p>
+                     <h2 id="cp-faq-title" class="cp-heading">Questions before you reach out?</h2>
+                 </header>
+
+                 <div class="cp-accordion">
+                     <details class="cp-accordion__item" open>
+                         <summary>How quickly will you respond to my inquiry?</summary>
+                         <p>We respond to all business inquiries within 24 hours on working days. Urgent requests can reach us directly by phone.</p>
+                     </details>
+                     <details class="cp-accordion__item">
+                         <summary>What does your project process look like?</summary>
+                         <p>We start with discovery and consultation, then move through planning, design, development, testing, and launch — with clear milestones at every stage.</p>
+                     </details>
+                     <details class="cp-accordion__item">
+                         <summary>Do you provide support after project delivery?</summary>
+                         <p>Yes. We offer maintenance and support packages to keep your product secure, updated, and running smoothly after launch.</p>
+                     </details>
+                     <details class="cp-accordion__item">
+                         <summary>Can I get a pricing estimate for my project?</summary>
+                         <p>Absolutely. Share your requirements through the form above and we'll provide a tailored quote based on scope, timeline, and technology stack.</p>
+                     </details>
+                 </div>
+             </div>
+         </section>
+
+         {{-- 6. CTA --}}
+         <section class="cp-cta" aria-labelledby="cp-cta-title">
+             <div class="container cp-cta__inner">
+                 <div class="cp-cta__copy">
+                     <h2 id="cp-cta-title">Ready to Start Your Project?</h2>
+                     <p>Book a free consultation with our team and turn your idea into a scalable digital product.</p>
+                 </div>
+                 <a href="#cp-contact-form" class="cp-cta__btn">Schedule a Free Consultation</a>
+             </div>
+         </section>
      </main>
  @endsection
 

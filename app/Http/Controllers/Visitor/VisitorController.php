@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Visitor;
 
+use App\Helpers\BlogPresenter;
 use App\Http\Controllers\Controller;
 use App\Models\Blog;
 use App\Models\Career;
@@ -57,8 +58,9 @@ class VisitorController extends Controller
         $project = Cache::remember("visitor_project_{$id}", now()->addHours(6), function () use ($id) {
             return Projects::query()
                 ->select([
-                    'id', 'title', 'platform', 'detail', 'detail_mobile',
-                    'detail_seo', 'detail_social_media',
+                    'id', 'title', 'platform', 'status',
+                    'image', 'image_mobile', 'image_seo', 'image_social_media',
+                    'detail', 'detail_mobile', 'detail_seo', 'detail_social_media',
                 ])
                 ->findOrFail($id);
         });
@@ -70,7 +72,7 @@ class VisitorController extends Controller
     public function career()
     {
         $careers = Cache::remember('visitor_careers', now()->addHours(6), function () {
-            return Career::query()->select(['id', 'title', 'detail'])->orderByDesc('id')->get();
+            return Career::query()->select(['id', 'title', 'detail', 'created_at'])->orderByDesc('id')->get();
         });
         return view('Visitor.career.career', compact('careers'));
     }
@@ -123,15 +125,81 @@ class VisitorController extends Controller
 
     public function blog(Request $request)
     {
+        $search = trim((string) $request->query('search', ''));
+        $category = (string) $request->query('category', '');
+        $tag = (string) $request->query('tag', '');
+        $sort = (string) $request->query('sort', 'latest');
         $page = max(1, (int) $request->query('page', 1));
-        $blogs = Cache::remember("visitor_blogs_page_{$page}", now()->addHours(2), function () {
-            return Blog::query()
+
+        $filters = compact('search', 'category', 'tag', 'sort');
+        $hasFilters = $search !== '' || $category !== '' || $tag !== '' || $sort !== 'latest';
+
+        $cacheKey = 'visitor_blogs_v2_' . md5(json_encode([$search, $category, $tag, $sort, $page]));
+
+        $payload = Cache::remember($cacheKey, now()->addMinutes($hasFilters ? 15 : 120), function () use ($search, $category, $tag, $sort, $page) {
+            $query = Blog::query()->select(['id', 'title', 'slug', 'image', 'detail', 'created_at']);
+
+            if ($search !== '') {
+                $query->where(function ($builder) use ($search) {
+                    $builder->where('title', 'like', '%' . $search . '%')
+                        ->orWhere('detail', 'like', '%' . $search . '%');
+                });
+            }
+
+            if ($category !== '' && array_key_exists($category, BlogPresenter::CATEGORIES)) {
+                BlogPresenter::applyCategoryScope($query, $category);
+            }
+
+            if ($tag !== '') {
+                BlogPresenter::applyTagScope($query, $tag);
+            }
+
+            if ($sort === 'popular') {
+                $query->orderByRaw('(id * 47 + CHAR_LENGTH(detail)) DESC');
+            } elseif ($sort === 'trending') {
+                $query->orderByDesc('created_at')->orderByDesc('id');
+            } else {
+                $query->orderByDesc('id');
+            }
+
+            $blogs = $query->paginate(9)->withQueryString();
+
+            $featured = Blog::query()
                 ->select(['id', 'title', 'slug', 'image', 'detail', 'created_at'])
                 ->orderByDesc('id')
-                ->paginate(6);
+                ->first();
+
+            $featuredPosts = Blog::query()
+                ->select(['id', 'title', 'slug', 'image', 'detail', 'created_at'])
+                ->orderByDesc('id')
+                ->limit(3)
+                ->get();
+
+            $trending = Blog::query()
+                ->select(['id', 'title', 'slug', 'image', 'detail', 'created_at'])
+                ->orderByDesc('id')
+                ->limit(5)
+                ->get()
+                ->sortByDesc(fn (Blog $blog) => BlogPresenter::trendingScore($blog))
+                ->values();
+
+            $recent = Blog::query()
+                ->select(['id', 'title', 'slug', 'image', 'detail', 'created_at'])
+                ->orderByDesc('id')
+                ->limit(5)
+                ->get();
+
+            return compact('blogs', 'featured', 'featuredPosts', 'trending', 'recent');
         });
 
-        return view('Visitor.blog.blog', compact('blogs'));
+        $categoryCounts = Cache::remember('visitor_blog_category_counts', now()->addHours(6), fn () => BlogPresenter::categoryCounts());
+
+        return view('Visitor.blog.blog', array_merge($payload, [
+            'filters' => $filters,
+            'hasFilters' => $hasFilters,
+            'categoryCounts' => $categoryCounts,
+            'tags' => BlogPresenter::TAGS,
+        ]));
     }
 
     public function blogDetail($slug)
@@ -140,16 +208,67 @@ class VisitorController extends Controller
             return Blog::where('slug', $slug)->firstOrFail();
         });
 
-        $titles = Cache::remember('visitor_blog_recent_titles', now()->addHours(2), function () use ($slug) {
-            return Blog::query()
-                ->select(['title', 'slug'])
-                ->where('slug', '!=', $slug)
+        $sidebarData = Cache::remember('visitor_blog_detail_sidebar_v1', now()->addHours(2), function () {
+            $recent = Blog::query()
+                ->select(['id', 'title', 'slug', 'image', 'detail', 'created_at'])
                 ->orderByDesc('id')
-                ->limit(10)
+                ->limit(5)
                 ->get();
+
+            $popular = Blog::query()
+                ->select(['id', 'title', 'slug', 'image', 'detail', 'created_at'])
+                ->orderByRaw('(id * 47 + CHAR_LENGTH(detail)) DESC')
+                ->limit(5)
+                ->get();
+
+            $trending = Blog::query()
+                ->select(['id', 'title', 'slug', 'image', 'detail', 'created_at'])
+                ->orderByDesc('id')
+                ->limit(8)
+                ->get()
+                ->sortByDesc(fn (Blog $item) => BlogPresenter::trendingScore($item))
+                ->values()
+                ->take(5);
+
+            return compact('recent', 'popular', 'trending');
         });
 
-        return view('Visitor.blog.blogDetail', compact('blog', 'titles'));
+        $related = Blog::query()
+            ->select(['id', 'title', 'slug', 'image', 'detail', 'created_at'])
+            ->where('id', '!=', $blog->id)
+            ->orderByDesc('id')
+            ->limit(3)
+            ->get();
+
+        $prev = Blog::query()
+            ->select(['id', 'title', 'slug'])
+            ->where('id', '<', $blog->id)
+            ->orderByDesc('id')
+            ->first();
+
+        $next = Blog::query()
+            ->select(['id', 'title', 'slug'])
+            ->where('id', '>', $blog->id)
+            ->orderBy('id')
+            ->first();
+
+        $categoryCounts = Cache::remember('visitor_blog_category_counts', now()->addHours(6), fn () => BlogPresenter::categoryCounts());
+
+        $toc = BlogPresenter::tableOfContents($blog->detail);
+        $content = BlogPresenter::contentWithHeadingIds($blog->detail);
+
+        return view('Visitor.blog.blogDetail', array_merge($sidebarData, [
+            'blog' => $blog,
+            'content' => $content,
+            'toc' => $toc,
+            'related' => $related,
+            'prev' => $prev,
+            'next' => $next,
+            'categoryCounts' => $categoryCounts,
+            'tags' => BlogPresenter::TAGS,
+            'blogTags' => BlogPresenter::tags($blog),
+            'filters' => ['category' => '', 'tag' => ''],
+        ]));
     }
 
     public function contact()
