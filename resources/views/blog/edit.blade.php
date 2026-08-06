@@ -49,7 +49,7 @@
             <div class="form-col">
                 <div class="form-group">
                     <label for="detail">Details</label>
-                    <textarea id="detail" name="detail" class="form-control">{{ $blogs->detail }}</textarea>
+                    <textarea id="detail" name="detail" class="form-control rich-editor" rows="10">{!! old('detail', $blogs->detail) !!}</textarea>
                 </div>
                 @error('detail')
                     <span class="text-danger">{{ $message }}</span>

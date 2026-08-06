@@ -64,8 +64,4 @@ document.addEventListener("DOMContentLoaded", function () {
             commentForm.reset();
         });
     }
-
-    document.querySelectorAll(".bl-reveal").forEach(function (el) {
-        el.classList.add("is-visible");
-    });
 });

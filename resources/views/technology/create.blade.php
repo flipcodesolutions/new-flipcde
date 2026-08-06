@@ -31,7 +31,7 @@
             <div class="form-col">
                 <div class="form-group">
                     <label for="detail">Details</label>
-                    <textarea id="detail" name="detail" class="form-control" placeholder="Enter technology details"></textarea>
+                    <textarea id="detail" name="detail" class="form-control rich-editor" placeholder="Enter technology details">{{ old('detail') }}</textarea>
                     @error('detail')
                         <span class="text-danger">{{ $message }}</span>
                     @enderror

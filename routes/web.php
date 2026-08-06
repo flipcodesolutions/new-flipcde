@@ -42,22 +42,35 @@ Route::post('/contact-form', [VisitorController::class, 'contactStore'])->name('
 Route::post('/newsletter/subscribe', [VisitorController::class, 'newsletterSubscribe'])->name('visitor.newsletterSubscribe');
 Route::get('/locations', [VisitorController::class, 'locations'])->name('visitor.locations');
 
+Route::get('/robots.txt', function () {
+    return response(\App\Helpers\SeoPresenter::robotsTxt(), 200, [
+        'Content-Type' => 'text/plain; charset=UTF-8',
+    ]);
+})->name('robots');
+
+Route::get('/llms.txt', function () {
+    return response(\App\Helpers\SeoPresenter::llmsTxt(), 200, [
+        'Content-Type' => 'text/plain; charset=UTF-8',
+    ]);
+})->name('llms');
+
 Route::get('/sitemap.xml', function () {
     $xml = Cache::remember('sitemap_xml', now()->addHours(12), function () {
         $urls = collect([
-            route('visitor.home'),
-            route('visitor.about'),
-            route('visitor.project'),
-            route('visitor.career'),
-            route('visitor.blog'),
-            route('visitor.contact'),
-            route('visitor.locations'),
-        ])->map(fn ($url) => ['loc' => $url, 'lastmod' => now()->toDateString()]);
+            ['loc' => route('visitor.home'), 'lastmod' => now()->toDateString(), 'priority' => '1.0'],
+            ['loc' => route('visitor.about'), 'lastmod' => now()->toDateString(), 'priority' => '0.9'],
+            ['loc' => route('visitor.project'), 'lastmod' => now()->toDateString(), 'priority' => '0.9'],
+            ['loc' => route('visitor.career'), 'lastmod' => now()->toDateString(), 'priority' => '0.8'],
+            ['loc' => route('visitor.blog'), 'lastmod' => now()->toDateString(), 'priority' => '0.8'],
+            ['loc' => route('visitor.contact'), 'lastmod' => now()->toDateString(), 'priority' => '0.9'],
+            ['loc' => route('visitor.locations'), 'lastmod' => now()->toDateString(), 'priority' => '0.8'],
+        ]);
 
         $localUrls = collect(array_keys(config('seo_local.pages', [])))
             ->map(fn (string $slug) => [
                 'loc' => route('visitor.local', $slug),
                 'lastmod' => now()->toDateString(),
+                'priority' => '0.85',
             ]);
 
         $serviceUrls = Services::query()
@@ -66,6 +79,7 @@ Route::get('/sitemap.xml', function () {
             ->map(fn ($service) => [
                 'loc' => route('visitor.service', $service->slug),
                 'lastmod' => optional($service->updated_at)->toDateString() ?? now()->toDateString(),
+                'priority' => '0.85',
             ]);
 
         $technologyUrls = Technology::query()
@@ -74,6 +88,7 @@ Route::get('/sitemap.xml', function () {
             ->map(fn ($technology) => [
                 'loc' => route('visitor.technology', $technology->slug),
                 'lastmod' => optional($technology->updated_at)->toDateString() ?? now()->toDateString(),
+                'priority' => '0.8',
             ]);
 
         $blogUrls = Blog::query()
@@ -82,6 +97,7 @@ Route::get('/sitemap.xml', function () {
             ->map(fn ($blog) => [
                 'loc' => route('visitor.blogdetail', $blog->slug),
                 'lastmod' => optional($blog->updated_at)->toDateString() ?? now()->toDateString(),
+                'priority' => '0.75',
             ]);
 
         $allUrls = $urls

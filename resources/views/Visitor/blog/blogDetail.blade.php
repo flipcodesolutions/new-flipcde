@@ -10,6 +10,10 @@
 @section('twitter_description', Str::limit(strip_tags($blog->detail), 150, '...'))
 @section('twitter_image', asset($blog->image))
 
+@section('structured_data')
+    @include('Visitor.partials.seo-schemas', ['schemas' => \App\Helpers\SeoPresenter::blogPostingSchemas($blog)])
+@endsection
+
 @section('content')
     @php
         use App\Helpers\BlogPresenter;

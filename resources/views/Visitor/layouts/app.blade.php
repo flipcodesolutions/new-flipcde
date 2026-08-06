@@ -50,6 +50,8 @@
 
     <!-- Canonical URL -->
     <link rel="canonical" href="@yield('canonical_url', request()->url())">
+    <link rel="alternate" type="text/plain" href="{{ url('/llms.txt') }}" title="LLMs.txt — site summary for AI assistants">
+    <link rel="sitemap" type="application/xml" href="{{ url('/sitemap.xml') }}" title="Sitemap">
     <link rel="alternate" hreflang="x-default" href="{{ request()->url() }}">
     <link rel="alternate" hreflang="en-IN" href="{{ request()->url() }}">
     <link rel="alternate" hreflang="en-US" href="{{ request()->url() }}">
@@ -57,108 +59,7 @@
     <link rel="alternate" hreflang="en-AU" href="{{ request()->url() }}">
     <link rel="alternate" hreflang="en-NG" href="{{ request()->url() }}">
 
-    @verbatim
-        <script type="application/ld+json">
-            {
-                "@context": "https://schema.org",
-                "@type": "Organization",
-                "name": "FlipCode Solutions Private Limited",
-                "url": "https://flipcodesolutions.com",
-                "logo": "https://flipcodesolutions.com/images/logo.webp",
-                "description": "IT company in Surendranagar, Gujarat offering web development, mobile app development, custom software, ERP, CRM, and SaaS solutions since 2010.",
-                "foundingDate": "2010",
-                "address": {
-                    "@type": "PostalAddress",
-                    "streetAddress": "Nr. Panama Sales, Dalmill Road",
-                    "addressLocality": "Surendranagar",
-                    "addressRegion": "Gujarat",
-                    "postalCode": "363001",
-                    "addressCountry": "IN"
-                },
-                "geo": {
-                    "@type": "GeoCoordinates",
-                    "latitude": 22.7284,
-                    "longitude": 71.6370
-                },
-                "contactPoint": [{
-                    "@type": "ContactPoint",
-                    "telephone": "+91-9979404044",
-                    "contactType": "customer service",
-                    "areaServed": ["IN", "NG", "AU", "US", "GB"],
-                    "availableLanguage": ["en"]
-                }],
-                "areaServed": [
-                    {"@type": "AdministrativeArea", "name": "Gujarat"},
-                    {"@type": "Country", "name": "India"},
-                    {"@type": "Country", "name": "Nigeria"},
-                    {"@type": "Country", "name": "Australia"},
-                    {"@type": "Country", "name": "United States"},
-                    {"@type": "Country", "name": "United Kingdom"}
-                ],
-                "sameAs": [
-                    "https://www.facebook.com/flipcodesolutions",
-                    "https://www.linkedin.com/company/flipcode-solutions-private-limited/",
-                    "https://www.instagram.com/flipcodesolutions"
-                ]
-            }
-        </script>
-    @endverbatim
-    @verbatim
-        <script type="application/ld+json">
-            {
-                "@context": "https://schema.org",
-                "@type": "LocalBusiness",
-                "@id": "https://flipcodesolutions.com/#localbusiness",
-                "name": "FlipCode Solutions Pvt. Ltd.",
-                "image": "https://flipcodesolutions.com/images/logo.webp",
-                "url": "https://flipcodesolutions.com",
-                "telephone": "+91-9979404044",
-                "email": "contact@flipcodesolutions.com",
-                "priceRange": "$$",
-                "address": {
-                    "@type": "PostalAddress",
-                    "streetAddress": "Nr. Panama Sales, Dalmill Road",
-                    "addressLocality": "Surendranagar",
-                    "addressRegion": "Gujarat",
-                    "postalCode": "363001",
-                    "addressCountry": "IN"
-                },
-                "geo": {
-                    "@type": "GeoCoordinates",
-                    "latitude": 22.7284,
-                    "longitude": 71.6370
-                },
-                "openingHoursSpecification": [{
-                    "@type": "OpeningHoursSpecification",
-                    "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"],
-                    "opens": "10:30",
-                    "closes": "19:30"
-                }],
-                "sameAs": [
-                    "https://www.facebook.com/flipcodesolutions",
-                    "https://www.linkedin.com/company/flipcode-solutions-private-limited/",
-                    "https://www.instagram.com/flipcodesolutions"
-                ]
-            }
-        </script>
-    @endverbatim
-    @verbatim
-        <script type="application/ld+json">
-            {
-                "@context": "https://schema.org",
-                "@type": "WebSite",
-                "name": "FlipCode Solutions",
-                "url": "https://flipcodesolutions.com",
-                "inLanguage": "en",
-                "publisher": {"@type": "Organization", "name": "FlipCode Solutions Private Limited"},
-                "potentialAction": {
-                    "@type": "SearchAction",
-                    "target": "https://flipcodesolutions.com/blogs?search={search_term_string}",
-                    "query-input": "required name=search_term_string"
-                }
-            }
-        </script>
-    @endverbatim
+    @include('Visitor.partials.seo-schemas', ['schemas' => \App\Helpers\SeoPresenter::globalSchemas()])
     @yield('structured_data')
 
     <link rel="icon" type="image/x-icon" href="{{ asset('images/favicon.ico') }}">
@@ -172,9 +73,12 @@
     <style>
         *,:after,:before{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif;color:#5c5c5c;line-height:1.5}
         .container{width:100%;max-width:80rem;margin:0 auto;padding:0 1rem}header[role=banner]{position:fixed;top:0;left:0;width:100%;z-index:50}
-`        .site-header--solid,.site-header--hero{background:hsla(0,0%,100%,.92);backdrop-filter:blur(4px)}.site-header--solid{box-shadow:0 1px 2px rgba(0,0,0,.05)}
+        .site-header--solid,.site-header--hero{background:hsla(0,0%,100%,.92);backdrop-filter:blur(4px)}.site-header--solid{box-shadow:0 1px 2px rgba(0,0,0,.05)}
         .text-primary{color:#ff6600}.bg-primary{background-color:#ff6600}.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:.375rem;padding:.75rem 1.5rem;font-weight:500;text-decoration:none}
         .btn-primary{background:#ff6600;color:#fff}.hidden{display:none}
+        .site-loader{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:#fff;transition:opacity .45s ease,visibility .45s ease}
+        .site-loader.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
+        body.is-loading{overflow:hidden}
     </style>
     <link rel="preload" href="{{ asset('visitor/css/style.css') }}?v={{ $assetV }}" as="style" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="{{ asset('visitor/css/style.css') }}?v={{ $assetV }}"></noscript>
@@ -185,7 +89,15 @@
     @stack('styles')
 </head>
 
-<body @if(config('services.recaptcha.site_key')) data-recaptcha-key="{{ config('services.recaptcha.site_key') }}" @endif>
+<body @if(config('services.recaptcha.site_key')) data-recaptcha-key="{{ config('services.recaptcha.site_key') }}" @endif class="is-loading">
+    <div id="site-loader" class="site-loader" role="status" aria-live="polite" aria-label="Loading page">
+        <div class="site-loader__inner">
+            <div class="site-loader__spinner" aria-hidden="true"></div>
+            <img src="{{ asset('visitor/images/logo.webp') }}" alt="FlipCode Solutions" class="site-loader__logo" width="140" height="40" decoding="async">
+            <p class="site-loader__text">Loading…</p>
+        </div>
+    </div>
+
     @include('Visitor.menu.menu')
     @yield('content')
 

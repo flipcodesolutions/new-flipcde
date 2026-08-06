@@ -1,4 +1,54 @@
 document.addEventListener("DOMContentLoaded", function () {
+    const siteLoader = document.getElementById("site-loader");
+    let loaderHidden = false;
+
+    function hideSiteLoader() {
+        if (!siteLoader || loaderHidden) return;
+        loaderHidden = true;
+        siteLoader.classList.add("is-hidden");
+        siteLoader.setAttribute("aria-hidden", "true");
+        document.body.classList.remove("is-loading");
+    }
+
+    function showSiteLoader() {
+        if (!siteLoader || loaderHidden) return;
+        siteLoader.classList.remove("is-hidden");
+        siteLoader.setAttribute("aria-hidden", "false");
+        document.body.classList.add("is-loading");
+    }
+
+    if (document.readyState === "complete") {
+        hideSiteLoader();
+    } else {
+        window.addEventListener("load", hideSiteLoader, { once: true });
+        window.setTimeout(hideSiteLoader, 6000);
+    }
+
+    window.addEventListener("pageshow", function (event) {
+        if (event.persisted) hideSiteLoader();
+    });
+
+    document.addEventListener("click", function (event) {
+        const link = event.target instanceof Element ? event.target.closest("a[href]") : null;
+        if (!link || link.target === "_blank" || link.hasAttribute("download") || event.metaKey || event.ctrlKey || event.shiftKey) {
+            return;
+        }
+
+        const href = link.getAttribute("href");
+        if (!href || href.startsWith("#") || href.startsWith("mailto:") || href.startsWith("tel:") || href.startsWith("javascript:")) {
+            return;
+        }
+
+        try {
+            const url = new URL(href, window.location.href);
+            if (url.origin === window.location.origin && url.pathname !== window.location.pathname) {
+                showSiteLoader();
+            }
+        } catch {
+            /* ignore invalid URLs */
+        }
+    });
+
     const menuToggle = document.getElementById("menu-toggle");
     const mobileMenu = document.getElementById("mobile-menu");
     const servicesToggle = document.getElementById("services-toggle");
@@ -110,7 +160,7 @@ document.addEventListener("DOMContentLoaded", function () {
         statNumbers.forEach((stat) => observer.observe(stat));
     }
 
-    const revealElements = document.querySelectorAll(".ab-reveal, .sv-reveal, .bl-reveal, .cd-reveal, .pd-reveal, .bd-reveal, .ls-reveal");
+    const revealElements = document.querySelectorAll(".ab-reveal, .bl-reveal, .sv-reveal, .cd-reveal, .pd-reveal, .ls-reveal");
     if (revealElements.length > 0 && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         const revealObserver = new IntersectionObserver(
             (entries, obs) => {

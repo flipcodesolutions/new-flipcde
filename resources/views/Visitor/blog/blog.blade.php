@@ -9,6 +9,18 @@
 @section('twitter_description', 'Discover tech blogs, tutorials, and insights from FlipCode Solutions - your trusted IT partner.')
 @section('twitter_image', asset('images/blog-banner.jpg'))
 
+@section('structured_data')
+    @include('Visitor.partials.seo-schemas', ['schemas' => [
+        \App\Helpers\SeoPresenter::webPageSchema(
+            'FlipCode Solutions Blog',
+            'Tech insights on mobile apps, web development, CRM, and custom software.',
+            route('visitor.blog'),
+            'CollectionPage'
+        ),
+        \App\Helpers\SeoPresenter::breadcrumbSchema([['label' => 'Blog']]),
+    ]])
+@endsection
+
 @section('content')
     @php use App\Helpers\BlogPresenter; @endphp
 

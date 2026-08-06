@@ -13,6 +13,19 @@
  @section('twitter_description',
      'Reach out to FlipCode Solutions Pvt. Ltd. for expert software, web, and mobile app development services.')
  @section('twitter_image', asset('images/contact-banner.jpg'))
+
+ @section('structured_data')
+     @include('Visitor.partials.seo-schemas', ['schemas' => [
+         \App\Helpers\SeoPresenter::webPageSchema(
+             'Contact FlipCode Solutions',
+             'Contact FlipCode Solutions in Surendranagar, Gujarat for web development, mobile apps, and custom software.',
+             route('visitor.contact'),
+             'ContactPage'
+         ),
+         \App\Helpers\SeoPresenter::breadcrumbSchema([['label' => 'Contact']]),
+     ]])
+ @endsection
+
  @section('content')
      <div id="flash-messages" class="hidden"
          @if(session('success')) data-success="{{ session('success') }}" @endif

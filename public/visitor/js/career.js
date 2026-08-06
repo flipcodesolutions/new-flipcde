@@ -84,10 +84,6 @@ document.addEventListener("DOMContentLoaded", function () {
         if (t === applyModal) closeCareerModal();
     });
 
-    document.querySelectorAll(".cd-reveal").forEach(function (el) {
-        el.classList.add("is-visible");
-    });
-
     const pageData = document.getElementById("career-page-data");
     if (pageData?.dataset.reopenApply === "1") {
         applyModal.classList.add("career-modal-open");

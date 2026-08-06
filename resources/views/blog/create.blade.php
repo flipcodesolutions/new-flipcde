@@ -28,7 +28,7 @@
                 </div>
                 <div class="form-col">
                     <label for="detail">Details</label>
-                    <textarea id="detail" name="detail" class="form-control" placeholder="Enter blog details"></textarea>
+                    <textarea id="detail" name="detail" class="form-control rich-editor" placeholder="Enter blog details">{{ old('detail') }}</textarea>
                     @error('detail')
                         <span class="text-danger">{{ $message }}</span>
                     @enderror

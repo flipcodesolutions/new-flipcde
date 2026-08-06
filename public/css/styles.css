@@ -842,3 +842,14 @@ body {
   background-color: rgba(241, 196, 15, 0.2);
   color: #f39c12;
 }
+
+/* Rich text editor (TinyMCE admin) */
+.tox-tinymce {
+  border: 1px solid #ddd !important;
+  border-radius: 4px;
+  box-shadow: none !important;
+}
+
+textarea.rich-editor {
+  min-height: 180px;
+}

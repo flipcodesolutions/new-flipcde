@@ -2,6 +2,13 @@
 @section('title', ucfirst($service->title) . ' Services | FlipCode Solutions')
 @section('meta_description', 'Get expert ' . ucfirst($service->title) . ' services from FlipCode Solutions, including mobile application development, web application development, CRM portals, custom software development, and ecommerce websites.')
 @section('meta_keywords', strtolower($service->title) . ', mobile application development, web application development, CRM portal development, custom software development, ecommerce website development')
+@section('og_title', ucfirst($service->title) . ' Services | FlipCode Solutions')
+@section('og_description', 'Expert ' . ucfirst($service->title) . ' by FlipCode Solutions — Surendranagar, Gujarat. Free consultation.')
+@section('og_image', asset($service->image ?? 'images/logo.webp'))
+
+@section('structured_data')
+    @include('Visitor.partials.seo-schemas', ['schemas' => \App\Helpers\SeoPresenter::servicePageSchemas($service)])
+@endsection
 
 @section('content')
     @php

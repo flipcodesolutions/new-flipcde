@@ -98,27 +98,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
     initEngagement();
 
-    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        const revealObserver = new IntersectionObserver(
-            function (entries, obs) {
-                entries.forEach(function (entry) {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add("is-visible");
-                        obs.unobserve(entry.target);
-                    }
-                });
-            },
-            { threshold: 0.1, rootMargin: "0px 0px -30px 0px" }
-        );
-        document.querySelectorAll(".bl-reveal").forEach(function (el) {
-            revealObserver.observe(el);
-        });
-    } else {
-        document.querySelectorAll(".bl-reveal").forEach(function (el) {
-            el.classList.add("is-visible");
-        });
-    }
-
     document.querySelectorAll(".bl-btn").forEach(function (btn) {
         btn.addEventListener("click", function (e) {
             const rect = btn.getBoundingClientRect();

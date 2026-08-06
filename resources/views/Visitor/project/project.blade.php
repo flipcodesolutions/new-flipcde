@@ -2,6 +2,20 @@
 @section('title', 'Projects | Mobile App, Web App, CRM & Ecommerce Case Studies')
 @section('meta_description', 'Explore FlipCode Solutions project portfolio across mobile application development, web application platforms, CRM portals, custom software systems, and ecommerce site implementations.')
 @section('meta_keywords', 'mobile application projects, web application case studies, CRM portal projects, custom software projects, ecommerce website portfolio, FlipCode work')
+@section('og_title', 'Our Work | FlipCode Solutions Portfolio')
+@section('og_description', 'Explore mobile apps, web platforms, CRM solutions, and custom software delivered by FlipCode Solutions.')
+
+@section('structured_data')
+    @include('Visitor.partials.seo-schemas', ['schemas' => [
+        \App\Helpers\SeoPresenter::webPageSchema(
+            'FlipCode Solutions Portfolio',
+            'Project portfolio — mobile apps, web applications, CRM, and custom software.',
+            route('visitor.project'),
+            'CollectionPage'
+        ),
+        \App\Helpers\SeoPresenter::breadcrumbSchema([['label' => 'Projects']]),
+    ]])
+@endsection
 
 @section('content')
     <main class="cp-page bl-page pd-page">

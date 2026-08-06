@@ -5,7 +5,7 @@
         <loc>{{ $url['loc'] }}</loc>
         <lastmod>{{ $url['lastmod'] }}</lastmod>
         <changefreq>weekly</changefreq>
-        <priority>{{ $loop->first ? '1.0' : '0.8' }}</priority>
+        <priority>{{ $url['priority'] ?? '0.8' }}</priority>
     </url>
 @endforeach
 </urlset>

@@ -63,32 +63,32 @@
 <h3 class="mt-3 mb-2" style="font-size: 1rem; font-weight: 600;">Content</h3>
 <div class="form-group">
     <label for="detail">Detail</label>
-    <textarea id="detail" name="detail" class="form-control" rows="6"
-        placeholder="Main project description (HTML allowed if you paste markup)">{{ old('detail', $p->detail ?? '') }}</textarea>
+    <textarea id="detail" name="detail" class="form-control rich-editor" rows="6"
+        placeholder="Main project description">{!! old('detail', $p->detail ?? '') !!}</textarea>
     @error('detail')
         <span class="text-danger">{{ $message }}</span>
     @enderror
 </div>
 <div class="form-group">
     <label for="detail_mobile">Detail (mobile)</label>
-    <textarea id="detail_mobile" name="detail_mobile" class="form-control" rows="6"
-        placeholder="Mobile-specific content">{{ old('detail_mobile', $p->detail_mobile ?? '') }}</textarea>
+    <textarea id="detail_mobile" name="detail_mobile" class="form-control rich-editor" rows="6"
+        placeholder="Mobile-specific content">{!! old('detail_mobile', $p->detail_mobile ?? '') !!}</textarea>
     @error('detail_mobile')
         <span class="text-danger">{{ $message }}</span>
     @enderror
 </div>
 <div class="form-group">
     <label for="detail_seo">Detail (SEO)</label>
-    <textarea id="detail_seo" name="detail_seo" class="form-control" rows="6"
-        placeholder="SEO-oriented copy">{{ old('detail_seo', $p->detail_seo ?? '') }}</textarea>
+    <textarea id="detail_seo" name="detail_seo" class="form-control rich-editor" rows="6"
+        placeholder="SEO-oriented copy">{!! old('detail_seo', $p->detail_seo ?? '') !!}</textarea>
     @error('detail_seo')
         <span class="text-danger">{{ $message }}</span>
     @enderror
 </div>
 <div class="form-group">
     <label for="detail_social_media">Detail (social media)</label>
-    <textarea id="detail_social_media" name="detail_social_media" class="form-control" rows="6"
-        placeholder="Social / Open Graph content">{{ old('detail_social_media', $p->detail_social_media ?? '') }}</textarea>
+    <textarea id="detail_social_media" name="detail_social_media" class="form-control rich-editor" rows="6"
+        placeholder="Social / Open Graph content">{!! old('detail_social_media', $p->detail_social_media ?? '') !!}</textarea>
     @error('detail_social_media')
         <span class="text-danger">{{ $message }}</span>
     @enderror

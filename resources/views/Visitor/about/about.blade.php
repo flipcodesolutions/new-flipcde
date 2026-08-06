@@ -2,6 +2,21 @@
 @section('title', 'About FlipCode Solutions | Mobile App, Web App & Custom Software Company')
 @section('meta_description', 'Learn about FlipCode Solutions, a software company serving Gujarat, India, Nigeria, Australia, USA, and UK with web, mobile, and custom development services.')
 @section('meta_keywords', 'about FlipCode Solutions, mobile application development company, web application company, CRM portal development, custom software development company, ecommerce site developers')
+@section('og_title', 'About FlipCode Solutions | Software Company Since 2010')
+@section('og_description', 'Discover FlipCode Solutions — Surendranagar-based IT company delivering web, mobile, and custom software worldwide since 2010.')
+@section('og_image', asset('visitor/images/about.webp'))
+
+@section('structured_data')
+    @include('Visitor.partials.seo-schemas', ['schemas' => [
+        \App\Helpers\SeoPresenter::webPageSchema(
+            'About FlipCode Solutions',
+            'Learn about FlipCode Solutions — IT and software development company in Surendranagar, Gujarat, India.',
+            route('visitor.about'),
+            'AboutPage'
+        ),
+        \App\Helpers\SeoPresenter::breadcrumbSchema([['label' => 'About']]),
+    ]])
+@endsection
 
 @section('content')
     <main class="ab-page cp-page">
@@ -436,14 +451,19 @@
         </section>
 
         {{-- 10. CTA --}}
-        <section class="ab-cta" aria-labelledby="ab-cta-title">
-            <div class="ab-cta__bg" aria-hidden="true"></div>
-            <div class="container ab-cta__inner ab-reveal">
-                <h2 id="ab-cta-title">Ready to transform your business?</h2>
-                <p>Partner with FlipCode for cutting-edge technology solutions tailored to your unique goals. Let's build something remarkable together.</p>
-                <div class="ab-cta__actions">
-                    <a href="{{ route('visitor.project') }}" class="ab-btn ab-btn--primary">Explore Our Work</a>
-                    <a href="{{ route('visitor.contact') }}" class="ab-btn ab-btn--white">Contact Us Today</a>
+        <section class="ab-stats ab-cta section" aria-labelledby="ab-cta-title">
+            <div class="container">
+                <header class="ab-section-head ab-section-head--light ab-reveal">
+                    <p class="ab-kicker ab-kicker--light">Let's build together</p>
+                    <h2 id="ab-cta-title" class="ab-heading ab-heading--light">Ready to transform your business?</h2>
+                </header>
+
+                <div class="ab-cta__body ab-reveal">
+                    <p class="ab-cta__lead">Partner with FlipCode for cutting-edge technology solutions tailored to your unique goals. Let's build something remarkable together.</p>
+                    <div class="ab-cta__actions">
+                        <a href="{{ route('visitor.project') }}" class="ab-btn ab-btn--primary">Explore Our Work</a>
+                        <a href="{{ route('visitor.contact') }}" class="ab-btn ab-btn--white">Contact Us Today</a>
+                    </div>
                 </div>
             </div>
         </section>

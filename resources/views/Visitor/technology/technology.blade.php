@@ -3,6 +3,13 @@
 @section('title', ucfirst($technology->title) . ' Development Services | FlipCode Solutions')
 @section('meta_description', 'Build scalable products with ' . ucfirst($technology->title) . ' at FlipCode Solutions for mobile applications, web applications, CRM portals, custom software development, and ecommerce websites.')
 @section('meta_keywords', ucfirst($technology->title) . ' development, mobile application development, web application development, CRM portal software, custom software development, ecommerce site development')
+@section('og_title', ucfirst($technology->title) . ' Development | FlipCode Solutions')
+@section('og_description', 'Expert ' . ucfirst($technology->title) . ' development services from FlipCode Solutions in Surendranagar, Gujarat.')
+
+@section('structured_data')
+    @include('Visitor.partials.seo-schemas', ['schemas' => \App\Helpers\SeoPresenter::technologyPageSchemas($technology)])
+@endsection
+
 @section('content')
     <main>
         @include('Visitor.partials.inner-hero', [

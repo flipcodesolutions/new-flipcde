@@ -54,7 +54,7 @@
                 <div class="form-group">
                     <div class="form-col" style="flex: 1; min-width: 1000px; max-width: 1280px;">
                         <label for="detail">Details</label>
-                        <textarea id="detail" name="detail" class="form-control" rows="10">{!! $services->detail !!}</textarea>
+                        <textarea id="detail" name="detail" class="form-control rich-editor" rows="10">{!! old('detail', $services->detail) !!}</textarea>
                         @error('detail')
                             <span class="text-danger">{{ $message }}</span>
                         @enderror

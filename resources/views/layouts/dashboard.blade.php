@@ -31,7 +31,9 @@
     </div>
 
     {{-- <script src="{{ asset('js/script.js') }}"></script> --}}
-
+    @stack('scripts')
+    <script src="https://cdn.jsdelivr.net/npm/tinymce@7.6.0/tinymce.min.js"></script>
+    <script src="{{ asset('js/admin-rich-editor.js') }}"></script>
 </body>
 
 </html>

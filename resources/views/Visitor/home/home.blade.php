@@ -2,6 +2,20 @@
    @section('title', 'IT Company in Surendranagar | Web & Mobile App Development | FlipCode Solutions')
    @section('meta_description', 'FlipCode Solutions is a leading IT company in Surendranagar, Gujarat offering web development, mobile apps, ERP, CRM & custom software since 2010. Call +91 9979 404044.')
    @section('meta_keywords', 'IT company in Surendranagar, software company Surendranagar, web development Surendranagar, mobile app development Surendranagar, FlipCode Solutions Gujarat')
+   @section('og_title', 'FlipCode Solutions | IT Company in Surendranagar, Gujarat')
+   @section('og_description', 'Web development, mobile apps, CRM, ERP & custom software by FlipCode Solutions — trusted IT partner in Surendranagar since 2010.')
+   @section('og_image', asset('visitor/images/herosection.webp'))
+
+   @section('structured_data')
+       @include('Visitor.partials.seo-schemas', ['schemas' => [
+           \App\Helpers\SeoPresenter::webPageSchema(
+               'FlipCode Solutions — IT Company in Surendranagar',
+               'Leading IT company in Surendranagar, Gujarat offering web development, mobile apps, and custom software.',
+               route('visitor.home'),
+               'WebPage'
+           ),
+       ]])
+   @endsection
 
    @section('content')
        <main>
