@@ -2,7 +2,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const grid = document.getElementById("project-grid");
     const filterBtns = document.querySelectorAll(".pd-filter");
     const projects = document.querySelectorAll(".project-card");
-    const detailModal = document.getElementById("projectDetailModal");
+    const offcanvas = document.getElementById("projectDetailOffcanvas");
     const detailBody = document.getElementById("projectDetailBody");
     const detailUrl = grid?.dataset.projectDetailUrl || "";
 
@@ -109,13 +109,26 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    async function openProjectModal(projectId) {
-        if (!detailModal || !detailBody || !projectId) return;
-        detailBody.innerHTML = '<div class="detail-modal__loading"><i class="fas fa-spinner fa-spin" aria-hidden="true"></i> Loading project…</div>';
-        detailModal.hidden = false;
-        detailModal.classList.add("detail-modal-open");
+    function openOffcanvas() {
+        if (!offcanvas) return;
+        offcanvas.classList.add("is-open");
+        offcanvas.setAttribute("aria-hidden", "false");
         document.body.classList.add("overflow-hidden");
-        detailModal.scrollTop = 0;
+    }
+
+    function closeOffcanvas() {
+        if (!offcanvas || !detailBody) return;
+        offcanvas.classList.remove("is-open");
+        offcanvas.setAttribute("aria-hidden", "true");
+        detailBody.innerHTML = "";
+        document.body.classList.remove("overflow-hidden");
+    }
+
+    async function openProjectDetail(projectId) {
+        if (!offcanvas || !detailBody || !projectId) return;
+        detailBody.innerHTML = '<div class="offcanvas__loading"><i class="fas fa-spinner fa-spin" aria-hidden="true"></i> Loading project…</div>';
+        openOffcanvas();
+        detailBody.scrollTop = 0;
 
         try {
             const res = await fetch(detailUrl.replace("__ID__", projectId), {
@@ -128,16 +141,8 @@ document.addEventListener("DOMContentLoaded", () => {
             updateProjectNav(projectId);
             buildRelatedCards(String(projectId));
         } catch {
-            detailBody.innerHTML = '<p class="detail-modal__error">Unable to load project details.</p>';
+            detailBody.innerHTML = '<p class="offcanvas__error">Unable to load project details.</p>';
         }
-    }
-
-    function closeProjectModal() {
-        if (!detailModal || !detailBody) return;
-        detailModal.hidden = true;
-        detailModal.classList.remove("detail-modal-open");
-        detailBody.innerHTML = "";
-        document.body.classList.remove("overflow-hidden");
     }
 
     document.addEventListener("click", (ev) => {
@@ -147,28 +152,36 @@ document.addEventListener("DOMContentLoaded", () => {
         const trigger = t.closest("[data-project-detail]");
         if (trigger) {
             ev.preventDefault();
-            openProjectModal(trigger.getAttribute("data-project-id"));
+            openProjectDetail(trigger.getAttribute("data-project-id"));
             return;
         }
 
         const prev = t.closest("[data-project-prev]");
         if (prev?.dataset.projectId) {
-            openProjectModal(prev.dataset.projectId);
+            openProjectDetail(prev.dataset.projectId);
             return;
         }
 
         const next = t.closest("[data-project-next]");
         if (next?.dataset.projectId) {
-            openProjectModal(next.dataset.projectId);
+            openProjectDetail(next.dataset.projectId);
             return;
         }
 
-        if (t.classList.contains("project-modal-close") || t.closest(".project-modal-close")) {
-            if (detailModal?.contains(t)) closeProjectModal();
+        if (t.classList.contains("project-offcanvas-close") || t.closest(".project-offcanvas-close")) {
+            if (offcanvas?.contains(t)) closeOffcanvas();
             return;
         }
 
-        if (t === detailModal) closeProjectModal();
+        if (t.closest("[data-offcanvas-close]") && offcanvas?.contains(t)) {
+            closeOffcanvas();
+        }
+    });
+
+    document.addEventListener("keydown", (ev) => {
+        if (ev.key === "Escape" && offcanvas?.classList.contains("is-open")) {
+            closeOffcanvas();
+        }
     });
 
     document.querySelectorAll(".pd-reveal, .cd-reveal").forEach((el) => el.classList.add("is-visible"));

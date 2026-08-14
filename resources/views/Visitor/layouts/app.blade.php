@@ -93,7 +93,6 @@
     <div id="site-loader" class="site-loader" role="status" aria-live="polite" aria-label="Loading page">
         <div class="site-loader__inner">
             <div class="site-loader__spinner" aria-hidden="true"></div>
-            <img src="{{ asset('visitor/images/logo.webp') }}" alt="FlipCode Solutions" class="site-loader__logo" width="140" height="40" decoding="async">
             <p class="site-loader__text">Loading…</p>
         </div>
     </div>
@@ -146,7 +145,7 @@
                         <li><a href="{{ route('visitor.local', 'web-development-company-in-surendranagar') }}">Web Development</a></li>
                         <li><a href="{{ route('visitor.local', 'mobile-app-development-company-in-surendranagar') }}">Mobile App Development</a></li>
                         <li><a href="{{ route('visitor.local', 'software-company-in-surendranagar') }}">Software Company</a></li>
-                        <li><a href="{{ route('visitor.locations') }}">All Locations</a></li>
+                        <!-- <li><a href="{{ route('visitor.locations') }}">All Locations</a></li> -->
                     </ul>
                 </nav>
 

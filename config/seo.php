@@ -16,7 +16,7 @@ return [
 
     'tagline' => 'Web, mobile, and custom software development company in Surendranagar, Gujarat, India.',
 
-    'description' => 'FlipCode Solutions is an IT company in Surendranagar, Gujarat, India offering web development, mobile app development (Android & iOS), CRM portals, ERP, custom software, and ecommerce solutions for businesses in India and worldwide since 2010.',
+    'description' => 'FlipCode Solutions is an IT company in Surendranagar, Gujarat, India offering web development, mobile app development (Android & iOS), CRM portals, ERP, custom software, and ecommerce solutions for businesses in India and worldwide. Founded in September 2023.',
 
     'logo_path' => '/images/logo.webp',
 
@@ -26,7 +26,19 @@ return [
 
     'email' => 'contact@flipcodesolutions.com',
 
-    'founding_date' => '2010',
+    'founding_date' => '2023-09',
+
+    /*
+    | Shared visitor-facing counters (home, about, local SEO, etc.).
+    | Years of experience are derived from founding_date at runtime.
+    */
+    'stats' => [
+        'projects' => 70,
+        'clients' => 70,
+        'team_members' => 20,
+        'countries' => 6,
+        'apps_published' => 80,
+    ],
 
     'address' => [
         'street' => 'Nr. Panama Sales, Dalmill Road',

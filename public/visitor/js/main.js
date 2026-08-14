@@ -195,4 +195,55 @@ document.addEventListener("DOMContentLoaded", function () {
         if (prevBtn) prevBtn.addEventListener("click", () => scrollTrack(-1));
         if (nextBtn) nextBtn.addEventListener("click", () => scrollTrack(1));
     }
+
+    const homeTestimonialsTrack = document.querySelector(".home-testimonials .testimonials-track");
+    if (homeTestimonialsTrack && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const cards = homeTestimonialsTrack.querySelectorAll(".testimonial-card");
+        if (cards.length > 1) {
+            let index = 0;
+            let paused = false;
+            let inView = true;
+
+            const scrollToCard = (i, smooth) => {
+                const card = cards[i];
+                if (!card) return;
+                homeTestimonialsTrack.scrollTo({
+                    left: card.offsetLeft,
+                    behavior: smooth ? "smooth" : "auto",
+                });
+            };
+
+            homeTestimonialsTrack.addEventListener("mouseenter", () => {
+                paused = true;
+            });
+            homeTestimonialsTrack.addEventListener("mouseleave", () => {
+                paused = false;
+            });
+            homeTestimonialsTrack.addEventListener("focusin", () => {
+                paused = true;
+            });
+            homeTestimonialsTrack.addEventListener("focusout", () => {
+                paused = false;
+            });
+
+            const viewObserver = new IntersectionObserver(
+                (entries) => {
+                    inView = entries[0].isIntersecting;
+                },
+                { threshold: 0.25 }
+            );
+            viewObserver.observe(homeTestimonialsTrack);
+
+            window.setInterval(() => {
+                if (paused || !inView) return;
+                index += 1;
+                if (index >= cards.length) {
+                    index = 0;
+                    scrollToCard(index, false);
+                } else {
+                    scrollToCard(index, true);
+                }
+            }, 4500);
+        }
+    }
 });

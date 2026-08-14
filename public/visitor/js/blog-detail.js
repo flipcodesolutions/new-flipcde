@@ -2,6 +2,13 @@ document.addEventListener("DOMContentLoaded", function () {
     const page = document.getElementById("bd-page");
     if (!page) return;
 
+    // Scroll-reveal uses IntersectionObserver ratio; tall blocks never hit the threshold.
+    page.querySelectorAll(".bl-reveal").forEach(function (el) {
+        if (el.getBoundingClientRect().height > window.innerHeight * 0.75) {
+            el.classList.add("is-visible");
+        }
+    });
+
     document.querySelectorAll("[data-share-copy]").forEach(function (btn) {
         btn.addEventListener("click", async function () {
             const url = btn.dataset.url;

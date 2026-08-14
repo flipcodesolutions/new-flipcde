@@ -19,7 +19,6 @@
         use App\Helpers\BlogPresenter;
         $author = BlogPresenter::author();
         $category = BlogPresenter::category($blog);
-        $readingTime = BlogPresenter::readingTime($blog);
         $shareUrl = route('visitor.blogdetail', $blog->slug);
     @endphp
 
@@ -55,14 +54,10 @@
 
                 <div class="cp-hero__floats" aria-hidden="true">
                     <div class="cp-float cp-float--1">
-                        <i class="fas fa-clock"></i>
-                        <span>{{ $readingTime }} min read</span>
-                    </div>
-                    <div class="cp-float cp-float--2">
                         <i class="fas fa-user-edit"></i>
                         <span>{{ $author['name'] }}</span>
                     </div>
-                    <div class="cp-float cp-float--3">
+                    <div class="cp-float cp-float--2">
                         <i class="fas fa-calendar-alt"></i>
                         <span>{{ $blog->created_at->format('M j, Y') }}</span>
                     </div>
@@ -72,7 +67,7 @@
 
         <div class="container bd-layout">
             <div class="bd-main">
-                <article id="bd-article" class="bd-article bl-reveal" itemscope itemtype="https://schema.org/BlogPosting">
+                <article id="bd-article" class="bd-article" itemscope itemtype="https://schema.org/BlogPosting">
                     <meta itemprop="headline" content="{{ $blog->title }}">
                     <meta itemprop="datePublished" content="{{ $blog->created_at->toIso8601String() }}">
                     <meta itemprop="image" content="{{ asset($blog->image) }}">
@@ -85,7 +80,6 @@
                         <div class="bd-article__meta">
                             <span class="bl-chip">{{ $category }}</span>
                             <time datetime="{{ $blog->created_at->toIso8601String() }}" itemprop="datePublished">{{ $blog->created_at->format('F j, Y') }}</time>
-                            <span>{{ $readingTime }} min read</span>
                         </div>
 
                         <h2 class="bd-article__title">{{ $blog->title }}</h2>

@@ -9,14 +9,14 @@
                     <span class="bl-sidebar-list__num" aria-hidden="true">{{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}</span>
                     <div>
                         <a href="{{ route('visitor.blogdetail', $post->slug) }}">{{ Str::limit($post->title, 52) }}</a>
-                        <span>{{ BlogPresenter::readingTime($post) }} min · {{ number_format(BlogPresenter::viewCount($post)) }} views</span>
+                        <time datetime="{{ $post->created_at->toIso8601String() }}">{{ $post->created_at->format('M j, Y') }}</time>
                     </div>
                 </li>
             @endforeach
         </ol>
     </div>
 
-    <div class="bl-widget bl-reveal">
+    <!-- <div class="bl-widget bl-reveal">
         <h2 class="bl-widget__title"><i class="fas fa-folder-open" aria-hidden="true"></i> Popular Categories</h2>
         <ul class="bl-category-list">
             @foreach ($categoryCounts as $name => $count)
@@ -30,7 +30,7 @@
                 @endif
             @endforeach
         </ul>
-    </div>
+    </div> -->
 
     <div class="bl-widget bl-reveal">
         <h2 class="bl-widget__title"><i class="fas fa-clock" aria-hidden="true"></i> Recent Posts</h2>

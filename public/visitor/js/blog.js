@@ -6,97 +6,37 @@ document.addEventListener("DOMContentLoaded", function () {
     const loadMoreBtn = document.getElementById("bl-load-more");
     const cardsGrid = document.getElementById("bl-cards-grid");
 
-    const STORAGE_LIKES = "flipcode-blog-likes";
-    const STORAGE_BOOKMARKS = "flipcode-blog-bookmarks";
-
     function showContent() {
         if (skeleton) skeleton.classList.add("is-hidden");
     }
 
     window.setTimeout(showContent, 320);
 
-    function getStoredJson(key) {
-        try {
-            return JSON.parse(localStorage.getItem(key) || "{}");
-        } catch {
-            return {};
-        }
-    }
-
-    function setStoredJson(key, value) {
-        localStorage.setItem(key, JSON.stringify(value));
-    }
-
-    function initEngagement() {
-        const likes = getStoredJson(STORAGE_LIKES);
-        const bookmarks = getStoredJson(STORAGE_BOOKMARKS);
-
-        document.querySelectorAll("[data-like-count]").forEach(function (el) {
-            const card = el.closest("[data-blog-id]");
-            const id = card?.dataset.blogId;
-            if (id && likes[id]) el.textContent = String(likes[id]);
-        });
-
-        document.querySelectorAll("[data-bookmark-blog]").forEach(function (btn) {
-            const id = btn.dataset.id;
-            if (id && bookmarks[id]) {
-                btn.classList.add("is-active");
-                btn.querySelector("i")?.classList.replace("far", "fas");
-            }
-        });
-    }
-
-    document.querySelectorAll("[data-bookmark-blog]").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-            const id = btn.dataset.id;
-            if (!id) return;
-            const bookmarks = getStoredJson(STORAGE_BOOKMARKS);
-            const active = !bookmarks[id];
-            if (active) bookmarks[id] = true;
-            else delete bookmarks[id];
-            setStoredJson(STORAGE_BOOKMARKS, bookmarks);
-            btn.classList.toggle("is-active", active);
-            const icon = btn.querySelector("i");
-            if (icon) icon.className = active ? "fas fa-bookmark" : "far fa-bookmark";
-        });
-    });
-
-    document.querySelectorAll("[data-share-blog]").forEach(function (btn) {
-        btn.addEventListener("click", async function () {
-            const url = btn.dataset.url;
-            const title = btn.dataset.title || document.title;
-            if (navigator.share && url) {
-                try {
-                    await navigator.share({ title, url });
-                    return;
-                } catch {
-                    /* fall through */
+    function initShareButtons(root) {
+        (root || document).querySelectorAll("[data-share-blog]").forEach(function (btn) {
+            if (btn.dataset.shareBound) return;
+            btn.dataset.shareBound = "1";
+            btn.addEventListener("click", async function () {
+                const url = btn.dataset.url;
+                const title = btn.dataset.title || document.title;
+                if (navigator.share && url) {
+                    try {
+                        await navigator.share({ title, url });
+                        return;
+                    } catch {
+                        /* fall through */
+                    }
                 }
-            }
-            if (url && navigator.clipboard) {
-                await navigator.clipboard.writeText(url);
-                btn.classList.add("is-copied");
-                window.setTimeout(() => btn.classList.remove("is-copied"), 1500);
-            }
+                if (url && navigator.clipboard) {
+                    await navigator.clipboard.writeText(url);
+                    btn.classList.add("is-copied");
+                    window.setTimeout(() => btn.classList.remove("is-copied"), 1500);
+                }
+            });
         });
-    });
+    }
 
-    document.querySelectorAll(".bl-card").forEach(function (card) {
-        const likeEl = card.querySelector("[data-like-count]");
-        if (!likeEl) return;
-        card.addEventListener("dblclick", function () {
-            const id = card.dataset.blogId;
-            if (!id) return;
-            const likes = getStoredJson(STORAGE_LIKES);
-            likes[id] = (likes[id] || 0) + 1;
-            setStoredJson(STORAGE_LIKES, likes);
-            likeEl.textContent = String(likes[id]);
-            card.classList.add("is-liked");
-            window.setTimeout(() => card.classList.remove("is-liked"), 400);
-        });
-    });
-
-    initEngagement();
+    initShareButtons();
 
     document.querySelectorAll(".bl-btn").forEach(function (btn) {
         btn.addEventListener("click", function (e) {
@@ -125,7 +65,7 @@ document.addEventListener("DOMContentLoaded", function () {
             newCards.forEach(function (card) {
                 cardsGrid.appendChild(card);
             });
-            initEngagement();
+            initShareButtons(cardsGrid);
             const newLoadMore = doc.querySelector("#bl-load-more");
             if (newLoadMore?.dataset.nextUrl) {
                 loadMoreBtn.dataset.nextUrl = newLoadMore.dataset.nextUrl;

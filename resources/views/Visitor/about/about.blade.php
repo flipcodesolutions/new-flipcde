@@ -1,9 +1,9 @@
 @extends('Visitor.layouts.app')
 @section('title', 'About FlipCode Solutions | Mobile App, Web App & Custom Software Company')
-@section('meta_description', 'Learn about FlipCode Solutions, a software company serving Gujarat, India, Nigeria, Australia, USA, and UK with web, mobile, and custom development services.')
+@section('meta_description', 'Learn about FlipCode Solutions — founded in September 2023 in Surendranagar, Gujarat. We deliver web, mobile, and custom software for clients in India, Nigeria, Australia, USA, and UK.')
 @section('meta_keywords', 'about FlipCode Solutions, mobile application development company, web application company, CRM portal development, custom software development company, ecommerce site developers')
-@section('og_title', 'About FlipCode Solutions | Software Company Since 2010')
-@section('og_description', 'Discover FlipCode Solutions — Surendranagar-based IT company delivering web, mobile, and custom software worldwide since 2010.')
+@section('og_title', 'About FlipCode Solutions | Software Company Since September 2023')
+@section('og_description', 'Discover FlipCode Solutions — Surendranagar-based IT company founded in September 2023, delivering web, mobile, and custom software worldwide.')
 @section('og_image', asset('visitor/images/about.webp'))
 
 @section('structured_data')
@@ -19,87 +19,93 @@
 @endsection
 
 @section('content')
+    @php
+        $stats = \App\Helpers\SeoPresenter::companyStats();
+    @endphp
     <main class="ab-page cp-page">
         {{-- 1. Hero (Contact page design) --}}
         @include('Visitor.partials.cp-hero', [
             'eyebrow' => 'FlipCode Solutions Pvt. Ltd.',
-            'title' => 'Crafting digital excellence since 2010',
-            'lead' => 'From a bold vision in Surendranagar to a trusted global technology partner — we design and deliver web, mobile, and custom software that helps businesses lead with confidence.',
+            'title' => 'Crafting digital excellence since September 2023',
+            'lead' => 'Founded in September 2023 in Surendranagar, Gujarat — we help businesses embrace digital transformation through innovative, reliable, and scalable technology solutions.',
             'ctaHref' => '#ab-story',
             'ctaLabel' => 'Discover Our Story',
             'crumbs' => [
                 ['label' => 'About'],
             ],
             'floats' => [
-                ['icon' => 'fa-rocket', 'text' => 'Since 2010'],
+                ['icon' => 'fa-rocket', 'text' => 'Since Sep 2023'],
                 ['icon' => 'fa-globe', 'text' => 'Global reach'],
-                ['icon' => 'fa-award', 'text' => '15+ years'],
+                ['icon' => 'fa-award', 'text' => $stats['projects'] . '+ projects'],
             ],
         ])
 
-        {{-- 2. Our Story --}}
+        {{-- 2. Who We Are & How We Began --}}
         <section id="ab-story" class="ab-story section" aria-labelledby="ab-story-title">
             <div class="container">
-                <div class="ab-story__grid">
-                    <div class="ab-story__content ab-reveal">
-                        <p class="ab-kicker">Our Story</p>
-                        <h2 id="ab-story-title" class="ab-heading">A legacy of innovation &amp; growth</h2>
-                        <p class="ab-lead">
-                            <strong>FlipCode Solutions Pvt. Ltd.</strong> is the evolved identity of Perfetto Solutions, founded in 2010 in Surendranagar, Gujarat, by Late Mr. Hemal Shukla. What began as a bold step into web development and software design has grown into a trusted technology partner for businesses worldwide.
-                        </p>
-                        <p class="ab-copy">
-                            Born from the educational legacy of Shiv Computers — established in 1998 — our roots run deep in programming excellence. In 2023, we embraced a new chapter as FlipCode Solutions, reflecting our growth, vision, and commitment to impactful digital solutions.
-                        </p>
-                    </div>
+                <header class="ab-section-head ab-reveal">
+                    <p class="ab-kicker">About FlipCode</p>
+                    <h2 id="ab-story-title" class="ab-heading">Who we are &amp; how we began</h2>
+                    <p class="ab-lead ab-section-head__lead">
+                        FlipCode Solutions Pvt. Ltd. was founded in <strong>September 2023</strong> in <strong>Surendranagar, Gujarat</strong>, with a vision to help businesses embrace digital transformation through innovative technology solutions.
+                    </p>
+                </header>
 
-                    <div class="ab-story__visual ab-reveal ab-reveal--delay">
-                        <div class="ab-story__image-wrap">
-                            <img src="{{ asset('visitor/images/about.webp') }}" alt="FlipCode Solutions team collaboration" loading="lazy" decoding="async" width="640" height="480">
-                            <div class="ab-story__badge">
-                                <span class="ab-story__badge-num">15+</span>
-                                <span class="ab-story__badge-label">Years of excellence</span>
-                            </div>
-                        </div>
-                    </div>
+                <div class="ab-story__pillars ab-reveal">
+                    <article class="ab-story__pillar">
+                        <div class="ab-story__pillar-icon" aria-hidden="true"><i class="fas fa-code"></i></div>
+                        <h3>What we build</h3>
+                        <p>Custom web development, mobile applications, eCommerce platforms, UI/UX design, cloud-based applications, and digital transformation services for startups, SMEs, and enterprises.</p>
+                    </article>
+                    <article class="ab-story__pillar">
+                        <div class="ab-story__pillar-icon" aria-hidden="true"><i class="fas fa-bullseye"></i></div>
+                        <h3>How we work</h3>
+                        <p>From day one, our mission has been simple — deliver reliable, scalable, and high-quality software. Every project is built with a client-first approach focused on quality, performance, and long-term value.</p>
+                    </article>
+                    <article class="ab-story__pillar">
+                        <div class="ab-story__pillar-icon" aria-hidden="true"><i class="fas fa-globe"></i></div>
+                        <h3>Where we serve</h3>
+                        <p>We believe technology should solve real business challenges. Today, we proudly serve clients across India and around the world through partnerships built on trust, innovation, and measurable results.</p>
+                    </article>
                 </div>
 
-                <ol class="ab-timeline ab-reveal" aria-label="Company history timeline">
-                    <li class="ab-timeline__item">
-                        <span class="ab-timeline__year">1998</span>
-                        <div class="ab-timeline__body">
-                            <h3>Shiv Computers founded</h3>
-                            <p>Mr. Hemal Shukla establishes an institute where thousands learn C, Java, PHP, Android, Python, and more.</p>
-                        </div>
-                    </li>
-                    <li class="ab-timeline__item">
-                        <span class="ab-timeline__year">2010</span>
-                        <div class="ab-timeline__body">
-                            <h3>Perfetto Solutions begins</h3>
-                            <p>A sister concern of Shiv Computers steps into the corporate world with web development and software design.</p>
-                        </div>
-                    </li>
-                    <li class="ab-timeline__item">
-                        <span class="ab-timeline__year">2010–2023</span>
-                        <div class="ab-timeline__body">
-                            <h3>100+ projects delivered</h3>
-                            <p>Quality, reliability, and innovation earn trust from clients across industries and geographies.</p>
-                        </div>
-                    </li>
-                    <li class="ab-timeline__item">
-                        <span class="ab-timeline__year">2023</span>
-                        <div class="ab-timeline__body">
-                            <h3>FlipCode Solutions emerges</h3>
-                            <p>Rebranded as a private limited company — positioned for smarter, scalable, future-ready IT services.</p>
-                        </div>
-                    </li>
-                    <li class="ab-timeline__item ab-timeline__item--accent">
-                        <span class="ab-timeline__year">Today</span>
-                        <div class="ab-timeline__body">
-                            <h3>Global technology partner</h3>
-                            <p>We build partnerships — not just software — empowering businesses across India and worldwide.</p>
-                        </div>
-                    </li>
-                </ol>
+                <div class="ab-story__highlight ab-reveal">
+                    <div class="ab-story__highlight-badge" aria-hidden="true">
+                        <span>Sep</span>
+                        <small>2023</small>
+                    </div>
+                    <blockquote>
+                        <p>Secure, user-friendly, and future-ready digital products — crafted by a team that combines technical expertise with a relentless focus on solving real business problems.</p>
+                    </blockquote>
+                </div>
+
+                <header class="ab-section-head ab-reveal">
+                    <p class="ab-kicker">Our Journey</p>
+                    <h2 class="ab-heading">Building trust, one milestone at a time</h2>
+                </header>
+
+                <div class="ab-story__journey ab-reveal" aria-label="Company journey timeline">
+                    <article class="ab-story__milestone ab-story__milestone--accent">
+                        <span class="ab-story__milestone-year">Sep 2023</span>
+                        <h3>FlipCode Solutions founded</h3>
+                        <p>Officially established in Surendranagar, Gujarat, with the goal of delivering innovative software and digital solutions to businesses worldwide.</p>
+                    </article>
+                    <article class="ab-story__milestone">
+                        <span class="ab-story__milestone-year">2024</span>
+                        <h3>Expanding our services</h3>
+                        <p>Broadened expertise across web, mobile, eCommerce, UI/UX, cloud solutions, and business automation for clients across multiple industries.</p>
+                    </article>
+                    <article class="ab-story__milestone">
+                        <span class="ab-story__milestone-year">2025</span>
+                        <h3>Growing with our clients</h3>
+                        <p>Partnered with startups, SMEs, and enterprises — delivering scalable, secure, and high-performing digital solutions tailored to business goals.</p>
+                    </article>
+                    <article class="ab-story__milestone">
+                        <span class="ab-story__milestone-year">Today</span>
+                        <h3>Your trusted technology partner</h3>
+                        <p>Helping businesses across India and globally accelerate digital growth through innovative technology, reliable support, and long-term partnerships.</p>
+                    </article>
+                </div>
             </div>
         </section>
 
@@ -213,19 +219,19 @@
 
                 <div class="ab-stats__grid ab-reveal">
                     <div class="ab-stats__item">
-                        <div class="stat-number" data-count="15" aria-label="15 plus years of experience">0+</div>
-                        <p class="ab-stats__label">Years of Experience</p>
+                        <div class="stat-number" data-count="{{ $stats['years'] }}" aria-label="{{ $stats['years'] }} plus years as FlipCode Solutions">0+</div>
+                        <p class="ab-stats__label">Years as FlipCode</p>
                     </div>
                     <div class="ab-stats__item">
-                        <div class="stat-number" data-count="100" aria-label="100 plus happy customers">0+</div>
+                        <div class="stat-number" data-count="{{ $stats['clients'] }}" aria-label="{{ $stats['clients'] }} plus happy customers">0+</div>
                         <p class="ab-stats__label">Happy Customers</p>
                     </div>
                     <div class="ab-stats__item">
-                        <div class="stat-number" data-count="100" aria-label="100 plus projects delivered">0+</div>
+                        <div class="stat-number" data-count="{{ $stats['projects'] }}" aria-label="{{ $stats['projects'] }} plus projects delivered">0+</div>
                         <p class="ab-stats__label">Projects Delivered</p>
                     </div>
                     <div class="ab-stats__item">
-                        <div class="stat-number" data-count="6" aria-label="6 plus countries served">0+</div>
+                        <div class="stat-number" data-count="{{ $stats['countries'] }}" aria-label="{{ $stats['countries'] }} plus countries served">0+</div>
                         <p class="ab-stats__label">Countries Served</p>
                     </div>
                 </div>
@@ -321,13 +327,13 @@
                 <ol class="ab-process__track ab-reveal">
                     <li class="ab-process__step">
                         <span class="ab-process__num" aria-hidden="true">01</span>
-                        <div class="ab-process__icon"><i class="fas fa-lightbulb" aria-hidden="true"></i></div>
+                        <div class="ab-process__icon"><i class="fas fa-magnifying-glass" aria-hidden="true"></i></div>
                         <h3>Discovery</h3>
                         <p>We understand your vision, goals, and requirements in depth.</p>
                     </li>
                     <li class="ab-process__step">
                         <span class="ab-process__num" aria-hidden="true">02</span>
-                        <div class="ab-process__icon"><i class="fas fa-pencil-ruler" aria-hidden="true"></i></div>
+                        <div class="ab-process__icon"><i class="fas fa-pen-ruler" aria-hidden="true"></i></div>
                         <h3>Design</h3>
                         <p>Intuitive interfaces crafted for engagement and usability.</p>
                     </li>
@@ -339,7 +345,7 @@
                     </li>
                     <li class="ab-process__step">
                         <span class="ab-process__num" aria-hidden="true">04</span>
-                        <div class="ab-process__icon"><i class="fas fa-vial" aria-hidden="true"></i></div>
+                        <div class="ab-process__icon"><i class="fas fa-clipboard-check" aria-hidden="true"></i></div>
                         <h3>Testing</h3>
                         <p>Rigorous QA ensures performance, security, and reliability.</p>
                     </li>
@@ -407,6 +413,34 @@
                                 <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
                             </div>
                             <blockquote><p>"Very reliable and highly skilled team. They helped us build a scalable and user-friendly platform with great support."</p></blockquote>
+                        </article>
+
+                        <article class="ab-testimonial">
+                            <div class="ab-testimonial__header">
+                                <div class="ab-testimonial__avatar" aria-hidden="true">HR</div>
+                                <div>
+                                    <cite>Hitendra Raval</cite>
+                                    <p>Vaidraj Ayurvedic</p>
+                                </div>
+                            </div>
+                            <div class="ab-testimonial__stars" aria-label="5 out of 5 stars">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                            <blockquote><p>"Excellent service and smooth project execution. Their team understood our business needs perfectly and delivered beyond expectations."</p></blockquote>
+                        </article>
+
+                        <article class="ab-testimonial">
+                            <div class="ab-testimonial__header">
+                                <div class="ab-testimonial__avatar" aria-hidden="true">JV</div>
+                                <div>
+                                    <cite>Jignesh Vaghela</cite>
+                                    <p>Aadesh Patola House</p>
+                                </div>
+                            </div>
+                            <div class="ab-testimonial__stars" aria-label="5 out of 5 stars">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                            <blockquote><p>"Creative design, fast delivery, and professional support throughout the project. Highly recommended for business websites and branding solutions."</p></blockquote>
                         </article>
                     </div>
 

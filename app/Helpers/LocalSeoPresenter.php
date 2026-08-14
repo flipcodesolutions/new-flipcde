@@ -193,11 +193,13 @@ class LocalSeoPresenter
     /** @return list<array{value: int, suffix: string, label: string}> */
     public static function stats(): array
     {
+        $stats = SeoPresenter::companyStats();
+
         return [
-            ['value' => 100, 'suffix' => '+', 'label' => 'Projects delivered'],
-            ['value' => 50, 'suffix' => '+', 'label' => 'Happy clients'],
-            ['value' => 15, 'suffix' => '+', 'label' => 'Years experience'],
-            ['value' => 80, 'suffix' => '+', 'label' => 'Apps published'],
+            ['value' => $stats['projects'], 'suffix' => '+', 'label' => 'Projects delivered'],
+            ['value' => $stats['clients'], 'suffix' => '+', 'label' => 'Happy clients'],
+            ['value' => $stats['years'], 'suffix' => '+', 'label' => 'Years experience'],
+            ['value' => $stats['apps_published'], 'suffix' => '+', 'label' => 'Apps published'],
         ];
     }
 

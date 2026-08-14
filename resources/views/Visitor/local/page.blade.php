@@ -348,13 +348,14 @@
         </section>
     </main>
 
-    <div id="projectDetailModal" class="detail-modal cp-page bl-page" aria-labelledby="projectDetailTitle" role="dialog" aria-modal="true" hidden>
-        <div class="detail-modal__toolbar">
-            <h2 id="projectDetailTitle" class="detail-modal__title">Project Details</h2>
-            <button type="button" class="detail-modal__close project-modal-close" aria-label="Close"><i class="fas fa-times" aria-hidden="true"></i></button>
-        </div>
-        <div class="detail-modal__body" id="projectDetailBody"></div>
-    </div>
+    @include('Visitor.partials.offcanvas', [
+        'id' => 'projectDetailOffcanvas',
+        'titleId' => 'projectDetailTitle',
+        'title' => 'Project Details',
+        'bodyId' => 'projectDetailBody',
+        'closeClass' => 'project-offcanvas-close',
+        'panelModifier' => 'offcanvas__panel--wide',
+    ])
 @endsection
 
 @push('scripts')

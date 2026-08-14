@@ -71,7 +71,7 @@
         </section>
 
         {{-- 3. Key features --}}
-        <section id="sv-features" class="section sv-features">
+        <!-- <section id="sv-features" class="section sv-features">
             <div class="container">
                 <header class="cp-section-head sv-reveal">
                     <p class="cp-kicker">Key features</p>
@@ -87,7 +87,7 @@
                     @endforeach
                 </div>
             </div>
-        </section>
+        </section> -->
 
         {{-- 4. Benefits --}}
         <section id="sv-benefits" class="section sv-benefits">

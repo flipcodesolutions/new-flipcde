@@ -142,27 +142,33 @@
                      <form id="contactForm" class="cp-form" action="{{ route('visitor.contactStore') }}" method="POST"
                          data-contact-form novalidate>
                          @csrf
-                         <input type="hidden" name="firstName" id="firstName" value="{{ old('firstName') }}">
-                         <input type="hidden" name="lastName" id="lastName" value="{{ old('lastName') }}">
 
                          <div class="cp-form__grid">
                              <div class="cp-float-field">
-                                 <input type="text" id="fullName" name="fullName" autocomplete="name" placeholder=" "
-                                     value="{{ old('fullName', trim(old('firstName') . ' ' . old('lastName'))) }}"
-                                     class="cp-float-input @error('firstName') is-invalid @enderror @error('lastName') is-invalid @enderror"
-                                     data-validate="required" required aria-describedby="fullName-error">
-                                 <label for="fullName">Full name *</label>
-                                 <span id="fullName-error" class="cp-field-error">
-                                     @error('firstName'){{ $message }}@enderror
-                                     @error('lastName'){{ $message }}@enderror
-                                 </span>
+                                 <input type="text" id="firstName" name="firstName" autocomplete="given-name" placeholder=" "
+                                     value="{{ old('firstName') }}"
+                                     class="cp-float-input @error('firstName') is-invalid @enderror"
+                                     data-validate="name" required minlength="2" maxlength="100"
+                                     aria-describedby="firstName-error">
+                                 <label for="firstName">First name *</label>
+                                 <span id="firstName-error" class="cp-field-error">@error('firstName'){{ $message }}@enderror</span>
+                             </div>
+
+                             <div class="cp-float-field">
+                                 <input type="text" id="lastName" name="lastName" autocomplete="family-name" placeholder=" "
+                                     value="{{ old('lastName') }}"
+                                     class="cp-float-input @error('lastName') is-invalid @enderror"
+                                     data-validate="name" required minlength="2" maxlength="100"
+                                     aria-describedby="lastName-error">
+                                 <label for="lastName">Last name *</label>
+                                 <span id="lastName-error" class="cp-field-error">@error('lastName'){{ $message }}@enderror</span>
                              </div>
 
                              <div class="cp-float-field">
                                  <input type="email" id="email" name="email" autocomplete="email" placeholder=" "
                                      value="{{ old('email') }}"
                                      class="cp-float-input @error('email') is-invalid @enderror"
-                                     data-validate="email" required aria-describedby="email-error">
+                                     data-validate="email" required maxlength="150" aria-describedby="email-error">
                                  <label for="email">Email address *</label>
                                  <span id="email-error" class="cp-field-error">@error('email'){{ $message }}@enderror</span>
                              </div>
@@ -171,22 +177,17 @@
                                  <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder=" "
                                      value="{{ old('phone') }}"
                                      class="cp-float-input @error('phone') is-invalid @enderror"
-                                     data-validate="phone" required aria-describedby="phone-error">
+                                     data-validate="phone" required inputmode="numeric" aria-describedby="phone-error">
                                  <label for="phone">Phone number *</label>
                                  <span id="phone-error" class="cp-field-error">@error('phone'){{ $message }}@enderror</span>
-                             </div>
-
-                             <div class="cp-float-field">
-                                 <input type="text" id="company" name="company" autocomplete="organization" placeholder=" "
-                                     value="{{ old('company') }}" class="cp-float-input">
-                                 <label for="company">Company name</label>
                              </div>
 
                              <div class="cp-float-field cp-float-field--full">
                                  <input type="text" id="subject" name="subject" placeholder=" "
                                      value="{{ old('subject') }}"
                                      class="cp-float-input @error('subject') is-invalid @enderror"
-                                     data-validate="required" required aria-describedby="subject-error">
+                                     data-validate="required" required minlength="3" maxlength="150"
+                                     aria-describedby="subject-error">
                                  <label for="subject">Subject *</label>
                                  <span id="subject-error" class="cp-field-error">@error('subject'){{ $message }}@enderror</span>
                              </div>
@@ -194,7 +195,8 @@
                              <div class="cp-float-field cp-float-field--full">
                                  <textarea id="message" name="message" rows="5" placeholder=" "
                                      class="cp-float-input cp-float-input--area @error('message') is-invalid @enderror"
-                                     data-validate="required" required aria-describedby="message-error">{{ old('message') }}</textarea>
+                                     data-validate="message" required minlength="10" maxlength="2000"
+                                     aria-describedby="message-error">{{ old('message') }}</textarea>
                                  <label for="message">Message *</label>
                                  <span id="message-error" class="cp-field-error">@error('message'){{ $message }}@enderror</span>
                              </div>
@@ -203,9 +205,7 @@
                          @if (config('services.recaptcha.site_key'))
                              <div class="cp-recaptcha">
                                  <div class="g-recaptcha" data-sitekey="{{ config('services.recaptcha.site_key') }}"></div>
-                                 @error('g-recaptcha-response')
-                                     <span class="cp-field-error">{{ $message }}</span>
-                                 @enderror
+                                 <span class="cp-field-error">@error('g-recaptcha-response'){{ $message }}@enderror</span>
                              </div>
                          @endif
 
@@ -277,5 +277,8 @@
  @endsection
 
  @push('scripts')
+     @if (config('services.recaptcha.site_key'))
+         <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+     @endif
      <script src="{{ asset('visitor/js/forms.js') }}?v={{ \App\Helpers\Util::assetVersion('visitor/js/forms.js') }}" defer></script>
  @endpush

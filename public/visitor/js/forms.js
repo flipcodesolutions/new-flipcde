@@ -25,45 +25,50 @@ document.addEventListener("DOMContentLoaded", function () {
         alert.classList.add(type === "error" ? "cp-alert--error" : "cp-alert--success");
     }
 
-    function splitFullName(fullName) {
-        const parts = fullName.trim().split(/\s+/).filter(Boolean);
-        if (!parts.length) return { firstName: "", lastName: "" };
-        if (parts.length === 1) return { firstName: parts[0], lastName: parts[0] };
-        return { firstName: parts[0], lastName: parts.slice(1).join(" ") };
-    }
-
     function validateField(input) {
         const type = input.dataset.validate;
         const value = input.value.trim();
         let valid = true;
         let message = "";
 
-        if (type === "required" && !value) {
+        if (!value) {
             valid = false;
             message = "This field is required.";
-        }
-
-        if (type === "email" && value) {
+        } else if (type === "name") {
+            if (value.length < 2) {
+                valid = false;
+                message = "Must be at least 2 characters.";
+            } else if (!/^[\p{L}\p{M}'’.\-\s]+$/u.test(value)) {
+                valid = false;
+                message = "Use letters, spaces, hyphens, or apostrophes only.";
+            }
+        } else if (type === "email") {
             const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
             if (!emailPattern.test(value)) {
                 valid = false;
                 message = "Please enter a valid email address.";
             }
-        }
-
-        if (type === "phone" && value) {
+        } else if (type === "phone") {
             const digits = value.replace(/\D/g, "");
             if (digits.length < 10 || digits.length > 15) {
                 valid = false;
                 message = "Enter a valid phone number (10–15 digits).";
             }
+        } else if (type === "message") {
+            if (value.length < 10) {
+                valid = false;
+                message = "Message must be at least 10 characters.";
+            }
+        } else if (type === "required" && value.length < 3 && input.id === "subject") {
+            valid = false;
+            message = "Subject must be at least 3 characters.";
         }
 
-        input.classList.toggle("is-invalid", !valid && value !== "");
+        input.classList.toggle("is-invalid", !valid);
         input.classList.toggle("is-valid", valid && value !== "");
 
         const errorEl = input.parentElement?.querySelector(".cp-field-error");
-        if (errorEl && !errorEl.textContent.trim()) {
+        if (errorEl) {
             errorEl.textContent = valid ? "" : message;
         }
 
@@ -101,19 +106,19 @@ document.addEventListener("DOMContentLoaded", function () {
                 if (!validateField(input)) isValid = false;
             });
 
-            const fullNameInput = contactForm.querySelector("#fullName");
-            const firstNameInput = contactForm.querySelector("#firstName");
-            const lastNameInput = contactForm.querySelector("#lastName");
-            if (fullNameInput && firstNameInput && lastNameInput) {
-                const names = splitFullName(fullNameInput.value);
-                if (!names.firstName) {
+            const recaptchaWidget = contactForm.querySelector(".g-recaptcha");
+            if (recaptchaWidget) {
+                const response = (typeof grecaptcha !== "undefined" && grecaptcha.getResponse)
+                    ? grecaptcha.getResponse()
+                    : "";
+                const recaptchaError = recaptchaWidget.parentElement?.querySelector(".cp-field-error");
+                if (!response) {
                     isValid = false;
-                    fullNameInput.classList.add("is-invalid");
-                    const errorEl = fullNameInput.parentElement?.querySelector(".cp-field-error");
-                    if (errorEl) errorEl.textContent = "Please enter your full name.";
-                } else {
-                    firstNameInput.value = names.firstName;
-                    lastNameInput.value = names.lastName;
+                    if (recaptchaError) {
+                        recaptchaError.textContent = "Please verify that you are not a robot.";
+                    }
+                } else if (recaptchaError) {
+                    recaptchaError.textContent = "";
                 }
             }
 
@@ -128,12 +133,6 @@ document.addEventListener("DOMContentLoaded", function () {
                 phoneInput.value = phoneInput.value.replace(/\D/g, "");
             }
 
-            const companyInput = contactForm.querySelector("#company");
-            const messageInput = contactForm.querySelector("#message");
-            if (companyInput && messageInput && companyInput.value.trim() && !messageInput.value.trim().startsWith("Company:")) {
-                messageInput.value = "Company: " + companyInput.value.trim() + "\n\n" + messageInput.value.trim();
-            }
-
             const btn = contactForm.querySelector("[data-contact-submit]");
             const txt = contactForm.querySelector("[data-contact-btn-text]");
             const loader = contactForm.querySelector("[data-contact-btn-loader]");
@@ -142,6 +141,7 @@ document.addEventListener("DOMContentLoaded", function () {
             if (loader) loader.classList.remove("hidden");
         });
 
+        // Fallback loader if the contact page did not include the API script
         const recaptchaKey = document.body.dataset.recaptchaKey;
         if (recaptchaKey && !document.querySelector('script[src*="recaptcha/api.js"]')) {
             const loadRecaptcha = () => {

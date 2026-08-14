@@ -18,6 +18,9 @@
    @endsection
 
    @section('content')
+       @php
+           $stats = \App\Helpers\SeoPresenter::companyStats();
+       @endphp
        <main>
            <!-- Hero Section -->
            <section class="hero-showcase" role="banner" aria-label="FlipCode Solutions hero" itemscope itemtype="https://schema.org/WebPageElement">
@@ -62,9 +65,9 @@
                    </div>
 
                    <ul class="hero-showcase__stats hero-showcase__reveal" style="--reveal-delay: 480ms" aria-label="Company highlights">
-                       <li><strong>50+</strong> Projects Delivered</li>
-                       <li><strong>15+</strong> Years Experience</li>
-                       <li><strong>Global</strong> Client Reach</li>
+                       <li><strong class="stat-number" data-count="{{ $stats['projects'] }}" aria-label="{{ $stats['projects'] }} plus projects delivered">0+</strong> Projects Delivered</li>
+                       <li><strong class="stat-number" data-count="{{ $stats['years'] }}" aria-label="{{ $stats['years'] }} plus years experience">0+</strong> Years Experience</li>
+                       <li><strong class="stat-number" data-count="{{ $stats['clients'] }}" aria-label="{{ $stats['clients'] }} plus clients">0+</strong> Client Reach</li>
                    </ul>
                </div>
 
@@ -111,7 +114,7 @@
                        <div class="home-about__content">
                            <p class="home-kicker">About FlipCode Solutions</p>
                            <h2 class="home-heading">Redefining what an IT company can be</h2>
-                           <p class="home-copy">FlipCode Solutions isn't just about code—we're about creating impact. Since 2015, we've delivered cutting-edge <a href="{{ route('visitor.service', 'mobile-app-development') }}">IT solutions</a> that empower businesses to innovate, grow, and lead.</p>
+                           <p class="home-copy">FlipCode Solutions isn't just about code—we're about creating impact. Since 2023, we've delivered cutting-edge <a href="{{ route('visitor.service', 'mobile-app-development') }}">IT solutions</a> that empower businesses to innovate, grow, and lead.</p>
                            <p class="home-copy">Our team consists of passionate technology experts committed to excellence in everything we do. Learn more about our <a href="{{ route('visitor.about') }}">company history and team</a>.</p>
                            <a href="{{ route('visitor.about') }}" class="btn btn-primary home-btn" aria-label="Learn more about FlipCode and our team">Learn More</a>
                        </div>
@@ -128,15 +131,15 @@
                    </header>
                    <div class="home-stats__grid">
                        <div class="home-stats__item">
-                           <div class="stat-number" data-count="50" aria-label="50 plus projects completed">0+</div>
+                           <div class="stat-number" data-count="{{ $stats['projects'] }}" aria-label="{{ $stats['projects'] }} plus projects completed">0+</div>
                            <div class="home-stats__label">Projects Done</div>
                        </div>
                        <div class="home-stats__item">
-                           <div class="stat-number" data-count="20" aria-label="20 plus team members">0+</div>
+                           <div class="stat-number" data-count="{{ $stats['team_members'] }}" aria-label="{{ $stats['team_members'] }} plus team members">0+</div>
                            <div class="home-stats__label">Team Members</div>
                        </div>
                        <div class="home-stats__item">
-                           <div class="stat-number" data-count="50" aria-label="50 plus happy clients">0+</div>
+                           <div class="stat-number" data-count="{{ $stats['clients'] }}" aria-label="{{ $stats['clients'] }} plus happy clients">0+</div>
                            <div class="home-stats__label">Happy Clients</div>
                        </div>
                    </div>

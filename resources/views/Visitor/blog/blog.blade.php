@@ -93,7 +93,7 @@
                             <input id="bl-search" type="search" name="search" value="{{ $filters['search'] }}" placeholder="Search articles…" autocomplete="off">
                         </div>
 
-                        <div class="bl-toolbar__filters">
+                        <!-- <div class="bl-toolbar__filters">
                             <label class="sr-only" for="bl-category">Category</label>
                             <select id="bl-category" name="category" aria-label="Filter by category">
                                 <option value="">All categories</option>
@@ -116,10 +116,10 @@
                                 <option value="popular" @selected($filters['sort'] === 'popular')>Popular</option>
                                 <option value="trending" @selected($filters['sort'] === 'trending')>Trending</option>
                             </select>
-                        </div>
+                        </div> -->
 
                         <div class="bl-toolbar__actions">
-                            <button type="submit" class="bl-btn bl-btn--primary bl-btn--sm">Apply</button>
+                            <button type="submit" class="bl-btn bl-btn--primary bl-btn--sm">SEARCH</button>
                             @if ($hasFilters)
                                 <a href="{{ route('visitor.blog') }}" class="bl-btn bl-btn--ghost bl-btn--sm">Clear filters</a>
                             @endif

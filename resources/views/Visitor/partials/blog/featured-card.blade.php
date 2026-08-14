@@ -2,7 +2,6 @@
     use App\Helpers\BlogPresenter;
     $category = BlogPresenter::category($blog);
     $author = BlogPresenter::author();
-    $readingTime = BlogPresenter::readingTime($blog);
     $excerpt = BlogPresenter::excerpt($blog, $large ? 140 : 100);
 @endphp
 
@@ -22,8 +21,6 @@
             <span>{{ $author['name'] }}</span>
             <span aria-hidden="true">·</span>
             <time datetime="{{ $blog->created_at->toIso8601String() }}">{{ $blog->created_at->format('M j, Y') }}</time>
-            <span aria-hidden="true">·</span>
-            <span>{{ $readingTime }} min read</span>
         </div>
         <a href="{{ route('visitor.blogdetail', $blog->slug) }}" class="bl-btn bl-btn--primary bl-btn--sm">Read Article</a>
     </div>

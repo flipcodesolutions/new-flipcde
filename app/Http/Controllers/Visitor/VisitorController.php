@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Visitor;
 
 use App\Helpers\BlogPresenter;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Visitor\ContactStoreRequest;
 use App\Models\Blog;
 use App\Models\Career;
 use App\Models\CareerApplication;
@@ -275,31 +276,13 @@ class VisitorController extends Controller
     {
         return view('Visitor.contact.contact');
     }
-    public function contactStore(Request $request)
+    public function contactStore(ContactStoreRequest $request)
     {
-        $validated = $request->validate([
-            'firstName' => 'required|string|max:100',
-            'lastName'  => 'required|string|max:100',
-            'email'     => 'required|email|max:150',
-            'phone'     => 'required|regex:/^[0-9]{10,15}$/',
-            'subject'   => 'required|string|max:150',
-            'message'   => 'required|string|max:1000',
-            'g-recaptcha-response' => 'required|string',
-        ], [
-            'firstName.required' => 'Please enter your first name.',
-            'lastName.required'  => 'Please enter your last name.',
-            'email.required'     => 'Please enter your email address.',
-            'email.email'        => 'Please enter a valid email address.',
-            'phone.required'     => 'Please enter your phone number.',
-            'subject.required'   => 'Please enter a subject.',
-            'message.required'   => 'Please enter your message.',
-            'g-recaptcha-response.required' => 'Please verify that you are not a robot.',
-        ]);
+        $validated = $request->validated();
 
-        $recaptchaSecret = config('services.recaptcha.secret_key');
-        if (!empty($recaptchaSecret)) {
+        if ($request->recaptchaEnabled()) {
             $recaptchaResponse = Http::asForm()->post('https://www.google.com/recaptcha/api/siteverify', [
-                'secret' => $recaptchaSecret,
+                'secret' => config('services.recaptcha.secret_key'),
                 'response' => $validated['g-recaptcha-response'],
                 'remoteip' => $request->ip(),
             ]);
@@ -313,12 +296,12 @@ class VisitorController extends Controller
         }
 
         $contact = new Contact();
-        $contact->firstName = $request->firstName;
-        $contact->lastName = $request->lastName;
-        $contact->email = $request->email;
-        $contact->phone = $request->phone;
-        $contact->subject = $request->subject;
-        $contact->message = $request->message;
+        $contact->firstName = $validated['firstName'];
+        $contact->lastName = $validated['lastName'];
+        $contact->email = $validated['email'];
+        $contact->phone = $validated['phone'];
+        $contact->subject = $validated['subject'];
+        $contact->message = $validated['message'];
         $contact->save();
 
         $recipients = config('contact.notification_recipients', []);
